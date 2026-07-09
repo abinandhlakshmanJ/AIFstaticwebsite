@@ -1,0 +1,30 @@
+import Image from "next/image";
+import Link from "next/link";
+
+// The brand mark is 1500x450 (10:3). `invert` renders it white for dark backgrounds.
+export function Logo({
+  height = 30,
+  invert = false,
+  href = "/",
+}: {
+  height?: number;
+  invert?: boolean;
+  href?: string | null;
+}) {
+  const img = (
+    <Image
+      src="/logo.png"
+      alt="Aionion Multi Strategy Fund"
+      width={Math.round((height * 1500) / 450)}
+      height={height}
+      priority
+      className={invert ? "logo-invert" : ""}
+    />
+  );
+  if (href === null) return img;
+  return (
+    <Link href={href} className="inline-flex items-center">
+      {img}
+    </Link>
+  );
+}

@@ -1,0 +1,426 @@
+// Aionion Multi Strategy Fund — data model
+// Compliance note: raw Aadhaar number is NEVER stored. We keep only a masked
+// reference (last 4 digits) and the provider verification token/result.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Identity & access
+// ---------------------------------------------------------------------------
+
+enum Role {
+  INVESTOR
+  KYC_AGENT
+  OPS
+  FINANCE
+  ADMIN
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  phone         String?   @unique
+  role          Role      @default(INVESTOR)
+  mfaEnabled    Boolean   @default(false)
+  emailVerified Boolean   @default(false)
+  phoneVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  investor      Investor?
+  otpCodes      OtpCode[]
+  assignedCases KycCase[]   @relation("AgentCases")
+  auditLogs     AuditLog[]
+  ticketsOwned  ResolutionTicket[] @relation("TicketOwner")
+}
+
+// One-time codes for passwordless OTP login / contact verification.
+model OtpCode {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel   String   // "email" | "sms"
+  target    String   // email address or phone number
+  codeHash  String   // hashed, never plaintext
+  purpose   String   // "login" | "verify_email" | "verify_phone"
+  expiresAt DateTime
+  consumed  Boolean  @default(false)
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([target, purpose])
+}
+
+// ---------------------------------------------------------------------------
+// Investor profile & onboarding
+// ---------------------------------------------------------------------------
+
+enum InvestorStatus {
+  DRAFT           // started onboarding wizard
+  KYC_SUBMITTED   // documents submitted, awaiting checks
+  KYC_IN_REVIEW   // flagged -> agent review
+  KYC_APPROVED    // ready to pay + sign
+  ONBOARDING_PAYMENT
+  ONBOARDING_AGREEMENT
+  ACTIVE          // fully onboarded
+  REJECTED
+  TERMINATED
+}
+
+model Investor {
+  id            String         @id @default(cuid())
+  userId        String         @unique
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Basic details
+  fullName      String
+  phone         String
+  email         String
+  pan           String?        // verified PAN
+  panVerified   Boolean        @default(false)
+  aadhaarLast4  String?        // masked reference only — never the full number
+  aadhaarVerified Boolean      @default(false)
+  addressLine   String?
+  city          String?
+  state         String?
+  pincode       String?
+
+  // Profile / risk
+  investorCategory String?     // e.g. SEBI AIF category disclosures
+  itrIncomeBand    String?     // derived band from ITR check
+  riskProfile      String?
+  status        InvestorStatus @default(DRAFT)
+
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  onboarding    OnboardingProgress?
+  kycCase       KycCase?
+  documents     Document[]
+  consents      ConsentRecord[]
+  commitment    Commitment?
+  payments      Payment[]
+  agreement     Agreement?
+  unitHolding   UnitHolding?
+  recommendations Recommendation[]
+  tickets       ResolutionTicket[]
+  bankAccount   BankAccount?
+}
+
+// Tracks save-and-resume progress through the onboarding wizard.
+model OnboardingProgress {
+  id          String   @id @default(cuid())
+  investorId  String   @unique
+  investor    Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  currentStep String   @default("details") // details|documents|selfie|review|payment|agreement|done
+  stepData    Json     @default("{}")
+  updatedAt   DateTime @updatedAt
+}
+
+model BankAccount {
+  id              String   @id @default(cuid())
+  investorId      String   @unique
+  investor        Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  accountNumber   String   // store masked/tokenized in prod
+  ifsc            String
+  beneficiaryName String
+  pennyDropStatus String   @default("pending") // pending|verified|failed
+  createdAt       DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Documents & consent
+// ---------------------------------------------------------------------------
+
+enum DocumentType {
+  PAN
+  AADHAAR_XML   // DigiLocker / offline XML reference
+  ITR
+  SELFIE
+  AGREEMENT
+  OTHER
+}
+
+model Document {
+  id           String       @id @default(cuid())
+  investorId   String
+  investor     Investor     @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  type         DocumentType
+  storageKey   String       // S3 object key (SSE-KMS encrypted)
+  contentType  String?
+  sizeBytes    Int?
+  // Verification result from KYC provider (clarity score, match, etc.)
+  verification Json?
+  verified     Boolean      @default(false)
+  uploadedAt   DateTime     @default(now())
+
+  @@index([investorId, type])
+}
+
+// DPDP-compliant consent log: who consented to what, when, from where.
+model ConsentRecord {
+  id         String   @id @default(cuid())
+  investorId String
+  investor   Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  purpose    String   // "kyc_processing" | "esign" | "data_storage" ...
+  granted    Boolean
+  policyVersion String
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([investorId, purpose])
+}
+
+// ---------------------------------------------------------------------------
+// KYC verification
+// ---------------------------------------------------------------------------
+
+enum KycStatus {
+  AUTO_PENDING   // checks running
+  AUTO_PASSED    // all automated checks passed
+  FLAGGED        // mismatch/low-confidence -> needs review
+  AGENT_REVIEW   // assigned to an agent
+  APPROVED
+  REJECTED
+}
+
+model KycCase {
+  id            String    @id @default(cuid())
+  investorId    String    @unique
+  investor      Investor  @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  status        KycStatus @default(AUTO_PENDING)
+  // Per-check results: { panNameMatch, aadhaarMatch, faceMatch, liveness,
+  // documentClarity, itrCriteria } each with {pass, score, detail}
+  checks        Json      @default("{}")
+  decisionNotes String?
+  assignedAgentId String?
+  assignedAgent User?     @relation("AgentCases", fields: [assignedAgentId], references: [id])
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  reviews       KycReview[]
+}
+
+// Agent actions / follow-ups on a flagged case (manual review trail).
+model KycReview {
+  id        String   @id @default(cuid())
+  caseId    String
+  case      KycCase  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  agentId   String
+  action    String   // "request_reupload" | "note" | "approve" | "reject"
+  comment   String?
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Commitment, payment & agreement
+// ---------------------------------------------------------------------------
+
+model Commitment {
+  id            String   @id @default(cuid())
+  investorId    String   @unique
+  investor      Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  // Amounts in paise (integer) to avoid float errors. ₹1cr = 10_00_00_000_00 paise.
+  amountPaise   BigInt
+  signed        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+enum PaymentMode {
+  NET_BANKING
+  CHEQUE          // exception path
+  UPI
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CHEQUE_RECEIVED // awaiting clearance
+  CHEQUE_CLEARED
+  REFUNDED
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  investorId    String
+  investor      Investor      @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  purpose       String        @default("onboarding_fee") // onboarding_fee | capital_call
+  amountPaise   BigInt        // onboarding fee = 2_00_000_00 paise (₹2 lakh)
+  mode          PaymentMode   @default(NET_BANKING)
+  status        PaymentStatus @default(PENDING)
+  gatewayRef    String?
+  exceptionReason String?     // required when mode = CHEQUE
+  reconciledAt  DateTime?
+  createdAt     DateTime      @default(now())
+
+  @@index([investorId, purpose])
+}
+
+model Agreement {
+  id            String   @id @default(cuid())
+  investorId    String   @unique
+  investor      Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  provider      String   @default("leegality")
+  providerDocId String?
+  signStatus    String   @default("pending") // pending|sent|signed|expired|failed
+  signedPdfKey  String?  // S3 key of signed PDF
+  auditTrail    Json?
+  sentAt        DateTime?
+  signedAt      DateTime?
+  createdAt     DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Units, valuation & portfolio
+// ---------------------------------------------------------------------------
+
+model UnitHolding {
+  id              String   @id @default(cuid())
+  investorId      String   @unique
+  investor        Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  units           Decimal  @default(0) @db.Decimal(20, 4)
+  navAtAllotment  Decimal  @default(0) @db.Decimal(20, 4) // paise per unit at allotment
+  allottedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Quarterly NAV snapshots for the fund (drives current valuation of units).
+model NavSnapshot {
+  id          String   @id @default(cuid())
+  asOfDate    DateTime
+  navPerUnit  Decimal  @db.Decimal(20, 4) // paise per unit
+  quarter     String   // e.g. "2026-Q1"
+  source      String?
+  approvedById String?
+  approved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@unique([quarter])
+}
+
+model PortfolioCompany {
+  id          String   @id @default(cuid())
+  name        String
+  sector      String?
+  description String?
+  logoKey     String?
+  websiteUrl  String?
+  isPublic    Boolean  @default(true)  // shown on public showcase
+  isListed    Boolean  @default(false) // listed vs unlisted (valuation cadence)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  valuations  InstrumentValuation[]
+  recommendations Recommendation[]
+}
+
+// Per-instrument quarterly valuation (maker-checker), feeds fund NAV.
+model InstrumentValuation {
+  id          String   @id @default(cuid())
+  companyId   String
+  company     PortfolioCompany @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  asOfDate    DateTime
+  quarter     String
+  valuePaise  BigInt
+  source      String?
+  enteredById String?
+  approvedById String?
+  approved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([companyId, quarter])
+}
+
+// Investor-specific shortlist / recommendation shown on the dashboard.
+model Recommendation {
+  id            String   @id @default(cuid())
+  investorId    String
+  investor      Investor @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  companyId     String?
+  company       PortfolioCompany? @relation(fields: [companyId], references: [id])
+  splitPercent  Decimal? @db.Decimal(6, 3)
+  tenureMonths  Int?
+  expectedReturnPct Decimal? @db.Decimal(6, 3)
+  rationale     String?
+  createdAt     DateTime @default(now())
+
+  @@index([investorId])
+}
+
+// ---------------------------------------------------------------------------
+// Client resolution
+// ---------------------------------------------------------------------------
+
+enum TicketType {
+  ESCALATION
+  COMPLAINT
+  TERMINATION
+  TRANSFER
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  AWAITING_INVESTOR
+  RESOLVED
+  CLOSED
+}
+
+model ResolutionTicket {
+  id          String       @id @default(cuid())
+  investorId  String
+  investor    Investor     @relation(fields: [investorId], references: [id], onDelete: Cascade)
+  type        TicketType
+  subject     String
+  status      TicketStatus @default(OPEN)
+  priority    String       @default("normal")
+  ownerId     String?
+  owner       User?        @relation("TicketOwner", fields: [ownerId], references: [id])
+  slaDueAt    DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  messages    TicketMessage[]
+
+  @@index([investorId, type])
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    ResolutionTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId  String
+  authorRole Role
+  body      String
+  createdAt DateTime @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Audit
+// ---------------------------------------------------------------------------
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id])
+  action    String   // e.g. "kyc.approve", "valuation.update"
+  entity    String   // e.g. "Investor:123"
+  before    Json?
+  after     Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([entity])
+  @@index([actorId])
+}
