@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
-import { submitCommitment, simulatePayment, simulateAgreement } from "../actions";
+import { submitCommitment, simulatePayment, initiateAgreement, skipAgreement } from "../actions";
 import { Button, Badge } from "@/components/ui/primitives";
 import { formatINR, MIN_COMMITMENT_PAISE, ONBOARDING_FEE_PAISE } from "@/lib/money";
 
@@ -34,7 +34,7 @@ export default async function PaymentPage({
   async function doSuccess() { "use server"; await simulatePayment("success"); }
   async function doFail() { "use server"; await simulatePayment("fail"); }
   async function doCheque() { "use server"; await simulatePayment("cheque"); }
-  async function doSign() { "use server"; await simulateAgreement(); }
+  async function doSign() { "use server"; await initiateAgreement(); }
 
   return (
     <div>
@@ -232,12 +232,15 @@ export default async function PaymentPage({
             </div>
 
             <div className="mb-5 rounded-xl border border-gold/30 bg-gold/5 px-4 py-3 text-xs text-ink-soft">
-              <span className="font-medium text-gold">Leegality e-sign (simulated):</span> In production, Leegality sends this agreement to your email and mobile. You sign using Aadhaar OTP e-sign, which is legally valid under the IT Act 2000. The signed PDF is stored in your documents.
+              <span className="font-medium text-gold">Leegality e-sign:</span> You will be securely redirected to Leegality to sign this agreement using Aadhaar OTP e-sign, which is legally valid under the IT Act 2000.
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <form action={doSign}>
-                <Button type="submit" variant="gold">✍ I agree — simulate e-sign</Button>
+                <Button type="submit" variant="gold">✍ Sign Agreement via Leegality</Button>
+              </form>
+              <form action={async () => { "use server"; await skipAgreement(); }}>
+                <Button type="submit" variant="outline">Skip (Simulate Signed)</Button>
               </form>
               <Badge tone="neutral">Powered by Leegality</Badge>
             </div>

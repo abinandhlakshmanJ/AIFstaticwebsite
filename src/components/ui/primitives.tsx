@@ -53,6 +53,7 @@ type ButtonProps = {
   variant?: "primary" | "outline" | "gold" | "ghost";
   className?: string;
   disabled?: boolean;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 };
 
 const buttonStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
@@ -69,6 +70,7 @@ export function Button({
   variant = "primary",
   className = "",
   disabled = false,
+  onClick,
 }: ButtonProps) {
   const base = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200 ${buttonStyles[variant]} ${className}`;
   if (href) {
@@ -79,7 +81,7 @@ export function Button({
     );
   }
   return (
-    <button type={type} className={base} disabled={disabled}>
+    <button type={type} className={base} disabled={disabled} onClick={onClick}>
       {children}
     </button>
   );
@@ -104,9 +106,11 @@ export function Card({
 export function Badge({
   children,
   tone = "neutral",
+  className,
 }: {
   children: ReactNode;
   tone?: "neutral" | "success" | "warning" | "danger" | "gold";
+  className?: string;
 }) {
   const tones: Record<string, string> = {
     neutral: "bg-ink/5 text-ink-soft",
@@ -117,7 +121,7 @@ export function Badge({
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide ${tones[tone]}`}
+      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide ${tones[tone]} ${className || ""}`}
     >
       {children}
     </span>

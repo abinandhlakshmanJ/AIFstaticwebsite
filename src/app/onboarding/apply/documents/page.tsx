@@ -30,20 +30,32 @@ export default async function DocumentsPage() {
           />
         </div>
 
-        <div className="rounded-xl border border-line bg-paper-2 p-4 space-y-3">
-          <p className="text-xs font-semibold text-muted uppercase tracking-wide">Documents (simulated upload)</p>
-          {[
-            { label: "PAN Card", hint: "PDF or image, max 5 MB" },
-            { label: "Latest ITR (Income Tax Return)", hint: "ITR-1 or ITR-2 acknowledgement" },
-          ].map(doc => (
-            <div key={doc.label} className="flex items-center justify-between rounded-lg border border-line bg-paper px-4 py-3">
-              <div>
-                <p className="text-sm font-medium text-ink">{doc.label}</p>
-                <p className="text-xs text-muted">{doc.hint}</p>
-              </div>
-              <span className="text-xs text-gold font-medium">✓ Simulated</span>
-            </div>
-          ))}
+        <div className="rounded-xl border border-line bg-paper-2 p-4 space-y-5">
+          <p className="text-xs font-semibold text-muted uppercase tracking-wide">Document Uploads</p>
+
+          <div>
+            <label className="block text-sm font-medium text-ink mb-1">PAN Card</label>
+            <p className="text-xs text-muted mb-2">PDF or image, max 5 MB</p>
+            <input
+              type="file"
+              name="panFile"
+              accept=".pdf,image/*"
+              required
+              className="w-full text-sm text-ink file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gold/10 file:text-gold hover:file:bg-gold/20 cursor-pointer focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-ink mb-1">Latest ITR (Income Tax Return)</label>
+            <p className="text-xs text-muted mb-2">ITR-1 or ITR-2 acknowledgement, max 5 MB</p>
+            <input
+              type="file"
+              name="itrFile"
+              accept=".pdf,image/*"
+              required
+              className="w-full text-sm text-ink file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gold/10 file:text-gold hover:file:bg-gold/20 cursor-pointer focus:outline-none"
+            />
+          </div>
         </div>
 
         <div className="rounded-xl border border-line bg-paper-2 px-4 py-3 text-xs text-muted">

@@ -277,7 +277,7 @@ export default async function InvestorProfilePage({
             <p className="text-xs text-muted mt-0.5">Units allotted to this investor. Edit to allot or adjust.</p>
           </div>
           <div className="px-6 py-5">
-            {investor.unitHolding && investor.unitHolding.units > 0 ? (
+            {investor.unitHolding && Number(investor.unitHolding.units) > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5 text-sm">
                 <div>
                   <p className="text-xs text-muted mb-1">Units held</p>
@@ -391,6 +391,6 @@ function DetailRow({ label, value, mono }: { label: string; value: string; mono?
   );
 }
 
-function Th({ children }: { children: React.ReactNode }) {
+function Th({ children }: { children?: React.ReactNode }) {
   return <th className="px-5 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wide">{children}</th>;
 }

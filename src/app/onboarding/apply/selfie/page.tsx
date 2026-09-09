@@ -3,6 +3,7 @@ import { getSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
 import { submitSelfie } from "../actions";
 import { Button } from "@/components/ui/primitives";
+import { SelfieCapture } from "./SelfieCapture";
 
 export default async function SelfiePage() {
   const session = await getSession();
@@ -10,6 +11,10 @@ export default async function SelfiePage() {
 
   const investor = await prisma.investor.findFirst({ where: { userId: session.userId } });
   if (!investor) redirect("/onboarding/apply/details");
+
+  const existingSelfie = await prisma.document.findFirst({
+    where: { investorId: investor.id, type: "SELFIE" }
+  });
 
   return (
     <div>
@@ -24,18 +29,7 @@ export default async function SelfiePage() {
         </p>
       </div>
 
-      {/* Simulated selfie capture */}
-      <div className="mb-6 rounded-xl border-2 border-dashed border-line bg-paper-2 flex flex-col items-center justify-center py-16 gap-4">
-        <div className="h-20 w-20 rounded-full bg-ink/10 flex items-center justify-center text-4xl">
-          📷
-        </div>
-        <p className="text-sm font-medium text-ink">Camera preview would appear here</p>
-        <p className="text-xs text-muted">Liveness check runs automatically</p>
-      </div>
-
-      <form action={submitSelfie}>
-        <Button type="submit">Simulate selfie capture &amp; liveness check ✓</Button>
-      </form>
+      <SelfieCapture existingSelfieUrl={existingSelfie?.storageKey || undefined} />
     </div>
   );
 }

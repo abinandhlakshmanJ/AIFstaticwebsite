@@ -1,5 +1,8 @@
 "use server";
 
+import { mkdir, writeFile } from "fs/promises";
+import path from "path";
+
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/client";
 import { issueOtp, verifyOtp } from "@/lib/auth/otp";
@@ -8,7 +11,40 @@ import { recordConsent } from "@/lib/consent";
 import { audit } from "@/lib/audit";
 import { getKycProvider } from "@/lib/integrations/kyc";
 import { evaluateKyc } from "@/lib/core/kyc/decision-engine";
+import { getEsignProvider } from "@/lib/integrations/leegality";
 import { meetsMinimumCommitment } from "@/lib/money";
+
+function createCleanPdfBuffer(investorName: string, email: string): string {
+  const cleanName = (investorName || "Investor").replace(/[^a-zA-Z0-9 ]/g, "");
+  const cleanEmail = (email || "investor@example.com").replace(/[^a-zA-Z0-9@._-]/g, "");
+  const dateStr = new Date().toLocaleDateString("en-IN");
+
+  const streamText = `BT\n/F1 20 Tf\n50 720 Td\n(AIONION CAPITAL MANAGEMENT) Tj\n0 -35 Td\n/F1 15 Tf\n(CONTRIBUTION AGREEMENT) Tj\n0 -30 Td\n/F1 11 Tf\n(Investor Name: ${cleanName}) Tj\n0 -20 Td\n(Email: ${cleanEmail}) Tj\n0 -20 Td\n(Date: ${dateStr}) Tj\n0 -40 Td\n/F1 10 Tf\n(This document is electronically signed and legally binding under the IT Act 2000.) Tj\nET`;
+
+  const streamLen = Buffer.byteLength(streamText, "ascii");
+
+  const header = "%PDF-1.4\n";
+  const obj1 = "1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n";
+  const obj2 = "2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n";
+  const obj3 = "3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>\nendobj\n";
+  const obj4 = "4 0 obj\n<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>\nendobj\n";
+  const obj5 = `5 0 obj\n<</Length ${streamLen}>>\nstream\n${streamText}\nendstream\nendobj\n`;
+
+  const o1 = header.length;
+  const o2 = o1 + obj1.length;
+  const o3 = o2 + obj2.length;
+  const o4 = o3 + obj3.length;
+  const o5 = o4 + obj4.length;
+  const xrefOffset = o5 + obj5.length;
+
+  const p = (n: number) => n.toString().padStart(10, "0");
+
+  const xref = `xref\n0 6\n0000000000 65535 f \n${p(o1)} 00000 n \n${p(o2)} 00000 n \n${p(o3)} 00000 n \n${p(o4)} 00000 n \n${p(o5)} 00000 n \n`;
+  const trailer = `trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+  const fullPdf = header + obj1 + obj2 + obj3 + obj4 + obj5 + xref + trailer;
+  return Buffer.from(fullPdf, "binary").toString("base64");
+}
 
 // ─── Step 1: Details ────────────────────────────────────────────────────────
 
@@ -45,6 +81,13 @@ export async function verifyOnboardingOtp(formData: FormData): Promise<void> {
   // Get or create user + investor
   let user = await prisma.user.findUnique({ where: { email } });
   if (!user) redirect("/onboarding/apply/details?error=account_missing");
+
+  // Check if phone is already in use by another account
+  const existingPhoneUser = await prisma.user.findUnique({ where: { phone } });
+  if (existingPhoneUser && existingPhoneUser.id !== user.id) {
+    const err = encodeURIComponent("This phone number is already registered to another account.");
+    redirect("/onboarding/apply/details?error=" + err);
+  }
 
   // Mark email verified
   await prisma.user.update({ where: { id: user.id }, data: { emailVerified: true, phone } });
@@ -105,16 +148,52 @@ export async function submitDocuments(formData: FormData): Promise<void> {
     data: { pan: pan?.toUpperCase() || investor.pan },
   });
 
-  // Record PAN and ITR uploads (Aadhaar handled separately via DigiLocker step)
-  for (const type of ["PAN", "ITR"] as const) {
-    const existing = await prisma.document.findFirst({ where: { investorId: investor.id, type } });
-    if (!existing) {
+  const panFile = formData.get("panFile") as File | null;
+  const itrFile = formData.get("itrFile") as File | null;
+
+  if (!panFile || !itrFile || panFile.size === 0 || itrFile.size === 0) {
+    const err = encodeURIComponent("Both PAN and ITR files are required.");
+    redirect("/onboarding/apply/documents?error=" + err);
+  }
+
+  const uploadDir = path.join(process.cwd(), "public", "uploads", investor.id);
+  await mkdir(uploadDir, { recursive: true });
+
+  const files = [
+    { file: panFile, type: "PAN" },
+    { file: itrFile, type: "ITR" },
+  ];
+
+  for (const { file, type } of files) {
+    const arrayBuffer = await file.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    
+    const ext = path.extname(file.name) || (file.type === "application/pdf" ? ".pdf" : ".jpg");
+    const filename = `${type.toLowerCase()}${ext}`;
+    const filePath = path.join(uploadDir, filename);
+    const storageKey = `/uploads/${investor.id}/${filename}`;
+
+    await writeFile(filePath, buffer);
+
+    const existing = await prisma.document.findFirst({ where: { investorId: investor.id, type: type as any } });
+    if (existing) {
+      await prisma.document.update({
+        where: { id: existing.id },
+        data: {
+          storageKey,
+          contentType: file.type,
+          sizeBytes: file.size,
+          verified: false,
+        }
+      });
+    } else {
       await prisma.document.create({
         data: {
           investorId: investor.id,
-          type,
-          storageKey: `mock/${investor.id}/${type.toLowerCase()}.pdf`,
-          contentType: "application/pdf",
+          type: type as any,
+          storageKey,
+          contentType: file.type,
+          sizeBytes: file.size,
           verified: false,
         },
       });
@@ -175,7 +254,7 @@ export async function submitAadhaar(formData: FormData): Promise<void> {
 
 // ─── Step 3: Selfie ──────────────────────────────────────────────────────────
 
-export async function submitSelfie(_?: FormData): Promise<void> {
+export async function submitSelfie(formData: FormData): Promise<void> {
   const session = await getSession();
   if (!session) redirect("/onboarding/apply/details");
 
@@ -183,16 +262,48 @@ export async function submitSelfie(_?: FormData): Promise<void> {
   if (!investor) redirect("/onboarding/apply/details");
 
   const existing = await prisma.document.findFirst({ where: { investorId: investor.id, type: "SELFIE" } });
-  if (!existing) {
-    await prisma.document.create({
-      data: {
-        investorId: investor.id,
-        type: "SELFIE",
-        storageKey: `mock/${investor.id}/selfie.jpg`,
-        contentType: "image/jpeg",
-        verified: false,
-      },
-    });
+
+  const selfieFile = formData.get("selfieFile") as File | null;
+  
+  if (selfieFile && selfieFile.size > 0) {
+    const uploadDir = path.join(process.cwd(), "public", "uploads", investor.id);
+    await mkdir(uploadDir, { recursive: true });
+
+    const arrayBuffer = await selfieFile.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    
+    const ext = path.extname(selfieFile.name) || ".jpg";
+    const filename = `selfie${ext}`;
+    const filePath = path.join(uploadDir, filename);
+    const storageKey = `/uploads/${investor.id}/${filename}`;
+
+    await writeFile(filePath, buffer);
+
+    if (existing) {
+      await prisma.document.update({
+        where: { id: existing.id },
+        data: {
+          storageKey,
+          contentType: selfieFile.type,
+          sizeBytes: selfieFile.size,
+          verified: false,
+        }
+      });
+    } else {
+      await prisma.document.create({
+        data: {
+          investorId: investor.id,
+          type: "SELFIE",
+          storageKey,
+          contentType: selfieFile.type,
+          sizeBytes: selfieFile.size,
+          verified: false,
+        },
+      });
+    }
+  } else if (!existing) {
+    const err = encodeURIComponent("Selfie photo is missing.");
+    redirect("/onboarding/apply/selfie?error=" + err);
   }
 
   await prisma.onboardingProgress.update({
@@ -314,16 +425,20 @@ export async function submitCommitment(formData: FormData): Promise<void> {
 
   if (!amountRupees || amountRupees < 1) redirect("/onboarding/apply/commitment?error=invalid_amount");
 
-  const amountPaise = BigInt(Math.round(amountRupees * 100));
+  const amountPaiseNumber = Math.round(amountRupees * 100);
+  const amountPaise = BigInt(amountPaiseNumber);
   if (!meetsMinimumCommitment(amountPaise)) {
     redirect("/onboarding/apply/commitment?error=below_minimum");
   }
 
   // Upsert commitment
+  // Pass amountPaiseNumber instead of amountPaise to Prisma.
+  // Next.js Server Actions polyfills BigInt into an Object, which crashes Prisma.
+  // Since max realistic amount is well within Number.MAX_SAFE_INTEGER (90 trillion INR), number is safe.
   await prisma.commitment.upsert({
     where: { investorId: investor.id },
-    update: { amountPaise, signed: false },
-    create: { investorId: investor.id, amountPaise },
+    update: { amountPaise: amountPaiseNumber, signed: false },
+    create: { investorId: investor.id, amountPaise: amountPaiseNumber },
   });
 
   // Upsert bank account (penny-drop simulated as verified)
@@ -397,9 +512,96 @@ export async function simulatePayment(outcome: "success" | "fail" | "cheque"): P
   }
 }
 
-// ─── Step 8: Agreement (simulated) ───────────────────────────────────────────
+// ─── Step 8: Agreement ───────────────────────────────────────────
 
-export async function simulateAgreement(): Promise<void> {
+export async function initiateAgreement(): Promise<void> {
+  const session = await getSession();
+  if (!session) redirect("/onboarding/apply/details");
+
+  const investor = await prisma.investor.findFirst({ where: { userId: session.userId } });
+  if (!investor) redirect("/onboarding/apply/details");
+
+  const isLive = process.env.INTEGRATION_MODE?.trim() === "live";
+  
+  console.log("DEBUG: INTEGRATION_MODE read as:", process.env.INTEGRATION_MODE);
+  console.log("DEBUG: isLive evaluated to:", isLive);
+
+  let providerDocId = `leeg_sim_${Date.now()}`;
+  let signStatus = isLive ? "sent" : "signed";
+  let signingUrl = "";
+
+  if (isLive) {
+    // Generate a very basic dummy PDF base64 for testing since we don't have a template engine connected yet
+    // In production, this would render a React-pdf or similar and pass the buffer.
+    const dummyPdfBase64 = createCleanPdfBuffer(investor.fullName, investor.email);
+    
+    const esignProvider = getEsignProvider();
+    const res = await esignProvider.sendForSigning({
+      investorId: investor.id,
+      signerName: investor.fullName,
+      signerEmail: investor.email,
+      signerPhone: investor.phone,
+      documentTitle: "Contribution Agreement",
+      pdf: dummyPdfBase64
+    });
+    
+    providerDocId = res.providerDocId;
+    signingUrl = res.signingUrl;
+  }
+
+  await prisma.agreement.upsert({
+    where: { investorId: investor.id },
+    update: {
+      signStatus,
+      signedAt: isLive ? null : new Date(),
+      providerDocId,
+      signedPdfKey: `agreements/${investor.id}/contribution-agreement.pdf`,
+    },
+    create: {
+      investorId: investor.id,
+      provider: "leegality",
+      signStatus,
+      signedAt: isLive ? null : new Date(),
+      providerDocId,
+      signedPdfKey: `agreements/${investor.id}/contribution-agreement.pdf`,
+    },
+  });
+
+  if (!isLive) {
+    // Mock simulation behavior: complete onboarding immediately
+    const payment = await prisma.payment.findFirst({
+      where: {
+        investorId: investor.id,
+        purpose: "onboarding_fee",
+        status: { in: ["SUCCESS", "CHEQUE_CLEARED"] },
+      },
+    });
+
+    if (payment) {
+      await prisma.investor.update({
+        where: { id: investor.id },
+        data: { status: "ACTIVE" },
+      });
+      await prisma.commitment.update({
+        where: { investorId: investor.id },
+        data: { signed: true },
+      });
+    }
+
+    await prisma.onboardingProgress.update({
+      where: { investorId: investor.id },
+      data: { currentStep: "done" },
+    });
+    await audit({ actorId: session.userId, action: "agreement.signed", entity: `Investor:${investor.id}` });
+    
+    redirect("/onboarding/apply/done");
+  } else {
+    // Live behavior: redirect to signing URL
+    redirect(signingUrl);
+  }
+}
+
+export async function skipAgreement(): Promise<void> {
   const session = await getSession();
   if (!session) redirect("/onboarding/apply/details");
 
@@ -411,21 +613,19 @@ export async function simulateAgreement(): Promise<void> {
     update: {
       signStatus: "signed",
       signedAt: new Date(),
-      providerDocId: `leeg_sim_${Date.now()}`,
-      signedPdfKey: `agreements/${investor.id}/contribution-agreement.pdf`,
+      providerDocId: `skipped_${Date.now()}`,
+      signedPdfKey: `agreements/${investor.id}/skipped.pdf`,
     },
     create: {
       investorId: investor.id,
-      provider: "leegality",
-      providerDocId: `leeg_sim_${Date.now()}`,
+      provider: "skipped",
       signStatus: "signed",
-      signedPdfKey: `agreements/${investor.id}/contribution-agreement.pdf`,
-      sentAt: new Date(),
       signedAt: new Date(),
+      providerDocId: `skipped_${Date.now()}`,
+      signedPdfKey: `agreements/${investor.id}/skipped.pdf`,
     },
   });
 
-  // Check if payment also settled — if so, activate
   const payment = await prisma.payment.findFirst({
     where: {
       investorId: investor.id,
@@ -449,7 +649,6 @@ export async function simulateAgreement(): Promise<void> {
     where: { investorId: investor.id },
     data: { currentStep: "done" },
   });
-  await audit({ actorId: session.userId, action: "agreement.signed", entity: `Investor:${investor.id}` });
-
+  
   redirect("/onboarding/apply/done");
 }
