@@ -40,11 +40,29 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Editorial display headings use the serif face */
@@ -74,6 +92,13 @@ body {
 .logo-invert {
   filter: brightness(0) invert(1);
   opacity: 0.92;
+}
+
+/* Preserve original navy & gold logo colors on dark backgrounds with a thin light outline */
+.logo-on-dark {
+  filter:
+    drop-shadow(0 0 1px rgba(250, 248, 243, 0.95))
+    drop-shadow(0 0 1px rgba(250, 248, 243, 0.85));
 }
 
 @keyframes fadeUp {

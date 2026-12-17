@@ -6,10 +6,12 @@ export function Logo({
   height = 30,
   invert = false,
   href = "/",
+  className = "",
 }: {
   height?: number;
   invert?: boolean;
   href?: string | null;
+  className?: string;
 }) {
   const img = (
     <Image
@@ -18,7 +20,7 @@ export function Logo({
       width={Math.round((height * 1500) / 450)}
       height={height}
       priority
-      className={invert ? "logo-invert" : ""}
+      className={`${invert ? "logo-invert" : ""} ${className}`.trim()}
     />
   );
   if (href === null) return img;

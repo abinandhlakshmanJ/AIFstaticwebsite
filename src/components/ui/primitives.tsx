@@ -9,7 +9,7 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-6xl px-6 sm:px-10 ${className}`}>
+    <div className={`mx-auto w-full max-w-[1320px] px-6 lg:px-8 ${className}`}>
       {children}
     </div>
   );
@@ -72,7 +72,7 @@ export function Button({
   disabled = false,
   onClick,
 }: ButtonProps) {
-  const base = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200 ${buttonStyles[variant]} ${className}`;
+  const base = `inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] ${buttonStyles[variant]} ${className}`;
   if (href) {
     return (
       <Link href={href} className={base}>
@@ -96,7 +96,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-line bg-paper/60 p-7 transition-shadow hover:shadow-[0_8px_40px_-12px_rgba(20,34,59,0.18)] ${className}`}
+      className={`rounded-2xl border border-stone-200/90 bg-paper/80 p-7 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] transition-all duration-300 hover:border-stone-300/90 hover:shadow-[0_12px_32px_-8px_rgba(19,32,59,0.08)] ${className}`}
     >
       {children}
     </div>

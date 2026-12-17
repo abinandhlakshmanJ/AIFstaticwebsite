@@ -6,12 +6,18 @@
 export const fund = {
   name: "Aionion Multi Strategy Fund",
   shortName: "Aionion MSF",
+  managerName: "AIONION INVESTMENT MANAGERS LLP",
   tagline: "A multi-strategy alternative investment fund for discerning investors.",
-  sebiRegNo: "IN/AIF2/XX-XX/XXXX", // TODO: confirm actual SEBI AIF registration number
+  sebiRegNo: "IN/AIF2/26-27/2336",
   category: "SEBI Category II Alternative Investment Fund",
-  email: "investors@aionionmsf.in",
-  phone: "+91 00000 00000",
-  addressLines: ["Aionion Asset Management", "Mumbai, Maharashtra, India"],
+  email: "nandakumar.s@aionionaif.com",
+  supportEmail: "support@aionionaif.com",
+  phone: "+91 91503 13942",
+  addressLines: [
+    "4th Floor, Old Door 39/7 & 39/8",
+    "New Door 20/7 & 20/8, Oliver Road",
+    "Mylapore, Chennai, Tamil Nadu 600004",
+  ],
   minCommitmentLabel: "₹1 crore",
   onboardingFeeLabel: "₹2 lakh",
 };
@@ -43,24 +49,24 @@ export type TeamMember = {
 
 export const team: TeamMember[] = [
   {
-    name: "Managing Partner",
-    role: "Chief Investment Officer",
-    bio: "Two decades across public markets, private credit, and growth investing. Sets overall strategy and chairs the investment committee.",
+    name: "Mr. Balaji P.S.",
+    role: "Fund Manager",
+    bio: "Credit and investment research expert with 15+ years of experience across credit rating and non-rating agencies, bringing strong expertise in credit analysis, investment evaluation and risk assessment.",
   },
   {
-    name: "Partner — Investments",
-    role: "Head of Deal Origination",
-    bio: "Leads sourcing and diligence across growth equity and pre-IPO opportunities, with deep operator relationships.",
+    name: "CA Anish Gupta",
+    role: "Investment Managers & Sponsors",
+    bio: "Founder of Aionion Group with 15+ years of experience in finance and business leadership, bringing strong expertise in strategic management, financial modelling, and Indian and global investments.",
   },
   {
-    name: "Partner — Risk & Valuation",
-    role: "Head of Risk",
-    bio: "Owns the valuation framework, portfolio risk limits, and quarterly NAV process for unlisted positions.",
+    name: "Mr. Anand Srinivasan",
+    role: "Investment Managers & Sponsors",
+    bio: "Co-Founder of Aionion Group, Renowned capital market analyst and financial expert with 30+ years of experience in equity research, macroeconomic analysis and investment strategy.",
   },
   {
-    name: "Director — Investor Relations",
-    role: "Head of Investor Experience",
-    bio: "Single point of accountability for onboarding, reporting, and the investor-resolution process.",
+    name: "CA Swetha Sekar",
+    role: "Credit & Equity Research Expert",
+    bio: "With over 21 years of experience across finance and credit analysis she brings strong expertise in financial modelling, business valuation, risk assessment and investment analysis.",
   },
 ];
 
