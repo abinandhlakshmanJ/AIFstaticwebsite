@@ -31,7 +31,7 @@ export function Section({
         ? "bg-paper-2"
         : "";
   return (
-    <section className={`py-20 sm:py-28 ${toneClass} ${className}`}>
+    <section className={`py-12 sm:py-16 ${toneClass} ${className}`}>
       <Container>{children}</Container>
     </section>
   );

@@ -11,7 +11,7 @@ export default function HomePage() {
           className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full opacity-20 blur-3xl"
           style={{ background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)" }}
         />
-        <Container className="relative py-28 sm:py-36">
+        <Container className="relative py-12 sm:py-16">
           <HeroStagger className="max-w-3xl">
             <HeroItem className="mb-6 flex items-center gap-4">
               <span className="hairline" />
@@ -31,8 +31,7 @@ export default function HomePage() {
             </HeroItem>
             <HeroItem>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Button href="/onboarding" variant="gold">Apply to Invest</Button>
-                <Button href="/about" variant="outline" className="border-paper/30 text-paper hover:bg-paper hover:text-ink">
+                <Button href="/about" variant="gold">
                   Discover the fund
                 </Button>
               </div>
@@ -102,9 +101,6 @@ export default function HomePage() {
             </StaggerItem>
           ))}
         </StaggerGrid>
-        <Reveal delay={0.1} className="mt-12">
-          <Button href="/onboarding">Begin your application</Button>
-        </Reveal>
       </Section>
     </>
   );
