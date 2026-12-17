@@ -22,12 +22,9 @@ export default function LoginPage() {
         <div className="mt-6 space-y-1.5 rounded-xl border border-line bg-paper-2 p-4 text-sm text-ink-soft">
           <div>
             <span className="font-medium text-ink">Email:</span>{" "}
-            <a href={`mailto:${fund.email}`} className="hover:text-gold">
-              {fund.email}
+            <a href={`mailto:${fund.supportEmail}`} className="hover:text-gold">
+              {fund.supportEmail}
             </a>
-          </div>
-          <div>
-            <span className="font-medium text-ink">Phone:</span> {fund.phone}
           </div>
         </div>
 

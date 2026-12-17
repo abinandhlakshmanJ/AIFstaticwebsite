@@ -65,8 +65,7 @@ export default async function ContactPage({
 
         <StaggerGrid className="space-y-8">
           {[
-            ["Email", <a key="e" href={`mailto:${fund.email}`} className="transition-colors hover:text-gold">{fund.email}</a>],
-            ["Phone", <span key="p" className="tabular-nums">{fund.phone}</span>],
+            ["Email", <a key="e" href={`mailto:${fund.supportEmail}`} className="transition-colors hover:text-gold">{fund.supportEmail}</a>],
             ["Corporate Office", <span key="o" className="tabular-nums">{fund.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</span>],
           ].map(([k, v]) => (
             <StaggerItem key={k as string} className="border-t border-stone-200/90 pt-5">

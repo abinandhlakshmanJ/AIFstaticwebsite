@@ -10,7 +10,7 @@ export const fund = {
   tagline: "A multi-strategy alternative investment fund for discerning investors.",
   sebiRegNo: "IN/AIF2/26-27/2336",
   category: "SEBI Category II Alternative Investment Fund",
-  email: "nandakumar.s@aionionaif.com",
+  email: "support@aionionaif.com",
   supportEmail: "support@aionionaif.com",
   phone: "+91 91503 13942",
   addressLines: [
