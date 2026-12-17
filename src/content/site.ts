@@ -94,3 +94,91 @@ export const portfolioFallback = [
     description: "Document-intelligence platform serving banks and insurers.",
   },
 ];
+
+export type ComplianceDetail = {
+  role: string;
+  name: string;
+  registeredAddress?: string;
+  communicationAddress?: string;
+  address?: string;
+  tel?: string;
+  email?: string;
+};
+
+export const complianceOfficer = {
+  role: "Compliance Officer",
+  name: "Mr. Anish Gupta",
+  communicationAddress:
+    "4A, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai, Tamil Nadu- 600004",
+  mobile: "+91 98840 11310",
+  email: "anish@aionioncapital.com",
+};
+
+export const complianceEntities: ComplianceDetail[] = [
+  {
+    role: "Sponsor",
+    name: "Aionion Investment Managers LLP",
+    registeredAddress:
+      "No. 4 A, Sreshta Apartment, Hanumantha Road, Royapettah, E2 Royapettah Police Station, Chennai- 600014, Tamil Nadu, India",
+    communicationAddress:
+      "4A, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai, Tamil Nadu- 600004",
+    tel: "+91 98840 11310",
+    email: "anish@aionioncapital.com",
+  },
+  {
+    role: "Investment Manager",
+    name: "Aionion Investment Managers LLP",
+    registeredAddress:
+      "No. 4 A, Sreshta Apartment, Hanumantha Road, Royapettah, E2 Royapettah Police Station, Chennai- 600014, Tamil Nadu, India",
+    communicationAddress:
+      "4A, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai, Tamil Nadu- 600004",
+    tel: "+91 98840 11310",
+    email: "anish@aionioncapital.com",
+  },
+  {
+    role: "Trustee",
+    name: "Orbis Trusteeship Services Private Limited",
+    registeredAddress:
+      "4A, Ocus Technopolis, Sector 54, Golf Club Road, Gurgaon - 122002, Haryana, India",
+    communicationAddress: "Same as registered address",
+    tel: "+91 124 454 6565",
+    email: "trusteeship@orbisfinancial.in",
+  },
+  {
+    role: "Legal Advisor",
+    name: "Megha Kyal & Associates",
+    address:
+      "127, Hilton Center, Near Belapur Station, Navi Mumbai, Thane – 400614, Maharashtra, India",
+  },
+  {
+    role: "Tax Advisor",
+    name: "Banshi Jain & Associates",
+    address:
+      "5th Floor, Le Magasin, Above Roopkala Showroom Near Poddar School Junction, Swami Vivekananda Rd, Santacruz West, Mumbai – 400054, Maharashtra, India",
+    email: "eshank.shah@bjaa.in",
+  },
+  {
+    role: "Merchant Banker",
+    name: "Rarever Financial Advisors Private Limited",
+    address:
+      "807, Iconic Shyamal, Above Croma, Shyamal Cross Roads, Satellite, Ahmedabad – 380015, Gujarat, India",
+  },
+  {
+    role: "Custodian",
+    name: "Nuvama Custodial Services Limited",
+    registeredAddress:
+      "Tower 3, Wing B, Kohinoor City Mall, Kohinoor City, Kirol Road, Kurla (West), Mumbai – 400070, Maharashtra, India",
+    communicationAddress: "Same as registered address",
+    tel: "1800 - 102 - 3335",
+    email: "helpdesk@nuvama.com",
+  },
+  {
+    role: "R&T Agent",
+    name: "KFin Technologies Limited",
+    registeredAddress:
+      "Selenium, Tower B, Plot No. 31 and 32, Financial District, Nanakramguda, Serilingampally, Hyderabad, Telangana – 500032, India",
+    communicationAddress: "Same as registered address",
+    tel: "+91 40 67162222",
+    email: "compliance.corp@kfintech.com",
+  },
+];

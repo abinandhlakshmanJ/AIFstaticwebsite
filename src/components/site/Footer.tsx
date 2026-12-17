@@ -102,6 +102,17 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+
+            <div className="mt-8">
+              <div className="microlabel text-gold-soft">Compliance</div>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link href="/compliance" className="hover:text-paper">
+                    Compliance Disclosures
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
