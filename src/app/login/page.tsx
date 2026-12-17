@@ -13,7 +13,7 @@ export default function LoginPage() {
         <h1 className="font-display text-3xl text-ink">
           Investor Portal — Work in Progress
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-justify">
           Our investor login portal is currently under development and will be
           available shortly. For assistance or fund enquiries, please contact
           our team directly.

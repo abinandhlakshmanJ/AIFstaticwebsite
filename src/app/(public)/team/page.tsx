@@ -29,7 +29,7 @@ export default function TeamPage() {
           </h1>
         </HeroItem>
         <HeroItem>
-          <p className="mt-8 max-w-3xl text-xl font-light leading-relaxed text-ink-soft">
+          <p className="mt-8 text-xl font-light leading-relaxed text-ink-soft">
             A senior team spanning investments, risk, valuation and investor experience —
             accountable end to end.
           </p>
@@ -46,7 +46,7 @@ export default function TeamPage() {
               <div>
                 <h2 className="font-display text-2xl text-ink">{m.name}</h2>
                 <div className="mt-1 text-sm font-medium uppercase tracking-wide text-gold">{m.role}</div>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{m.bio}</p>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted sm:text-justify">{m.bio}</p>
               </div>
             </article>
           </StaggerItem>

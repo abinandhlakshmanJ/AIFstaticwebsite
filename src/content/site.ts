@@ -49,9 +49,9 @@ export type TeamMember = {
 
 export const team: TeamMember[] = [
   {
-    name: "Mr. Balaji P.S.",
-    role: "Fund Manager",
-    bio: "Credit and investment research expert with 15+ years of experience across credit rating and non-rating agencies, bringing strong expertise in credit analysis, investment evaluation and risk assessment.",
+    name: "Mr. Anand Srinivasan",
+    role: "Investment Managers & Sponsors",
+    bio: "Co-Founder of Aionion Group, Renowned capital market analyst and financial expert with 30+ years of experience in equity research, macroeconomic analysis and investment strategy.",
   },
   {
     name: "CA Anish Gupta",
@@ -59,9 +59,9 @@ export const team: TeamMember[] = [
     bio: "Founder of Aionion Group with 15+ years of experience in finance and business leadership, bringing strong expertise in strategic management, financial modelling, and Indian and global investments.",
   },
   {
-    name: "Mr. Anand Srinivasan",
-    role: "Investment Managers & Sponsors",
-    bio: "Co-Founder of Aionion Group, Renowned capital market analyst and financial expert with 30+ years of experience in equity research, macroeconomic analysis and investment strategy.",
+    name: "Mr. Balaji P.S.",
+    role: "Fund Manager",
+    bio: "Credit and investment research expert with 15+ years of experience across credit rating and non-rating agencies, bringing strong expertise in credit analysis, investment evaluation and risk assessment.",
   },
   {
     name: "CA Swetha Sekar",

@@ -24,22 +24,17 @@ export default function HomePage() {
               </h1>
             </HeroItem>
             <HeroItem>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-paper/75">
+              <p className="mt-8 text-lg leading-relaxed text-paper/75 sm:text-justify">
                 {fund.tagline} Onboard digitally, complete KYC securely, sign your
                 Contribution Agreement, and follow your portfolio — all in one place.
               </p>
             </HeroItem>
             <HeroItem>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Button href="/about" variant="gold">
+                <Button href="/about#about-the-fund" variant="gold">
                   Discover the fund
                 </Button>
               </div>
-              <p className="mt-10 text-sm text-paper/55 tabular-nums">
-                Minimum commitment {fund.minCommitmentLabel}
-                <span className="mx-3 text-paper/25">·</span>
-                One-time onboarding fee {fund.onboardingFeeLabel}
-              </p>
             </HeroItem>
           </HeroStagger>
         </Container>
@@ -62,7 +57,7 @@ export default function HomePage() {
                 </span>
                 <div>
                   <h3 className="font-display text-xl text-ink">{p.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.body}</p>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted sm:text-justify">{p.body}</p>
                 </div>
               </StaggerItem>
             ))}

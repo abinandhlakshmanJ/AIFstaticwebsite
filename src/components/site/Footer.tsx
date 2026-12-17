@@ -9,8 +9,8 @@ export function Footer() {
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Logo height={72} href={null} className="logo-on-dark" />
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-paper/95">
+            <Logo height={72} invert href={null} />
+            <p className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-paper/95 sm:text-base">
               {fund.managerName}
             </p>
             <p className="mt-5 max-w-md font-display text-lg leading-relaxed text-paper/90">

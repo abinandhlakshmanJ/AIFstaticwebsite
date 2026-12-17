@@ -93,7 +93,7 @@ export default function AboutPage() {
             </HeroItem>
           </HeroStagger>
 
-          <HeroStagger className="max-w-3xl space-y-6 text-lg font-light leading-relaxed text-ink-soft lg:col-span-7 lg:pt-9">
+          <HeroStagger className="space-y-5 border-l-2 border-gold/70 pl-6 text-lg font-light leading-relaxed text-ink-soft sm:text-justify lg:col-span-7 lg:mt-9">
             <HeroItem>
               <p>
                 Aionion Investment Managers LLP is a SEBI-registered Category II Alternative
@@ -102,7 +102,7 @@ export default function AboutPage() {
               </p>
             </HeroItem>
             <HeroItem>
-              <p className="border-l-2 border-gold/70 pl-5">
+              <p>
                 Our work rests on three words: <strong className="font-medium text-ink">Research. Trust. Forever.</strong>{" "}
                 Research guides what we invest in. Trust shapes how we report to and deal with our
                 investors. Forever reflects our intent to build relationships that outlast any single
@@ -113,42 +113,44 @@ export default function AboutPage() {
         </div>
 
         {/* Aionion Multi Strategy Fund & About the Fund */}
-        <Reveal className="relative mt-20 w-full overflow-hidden rounded-2xl border border-paper/10 bg-ink p-8 text-paper shadow-[0_24px_60px_-24px_rgba(20,34,59,0.45)] sm:p-12">
-          <div
-            className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full opacity-15 blur-3xl"
-            style={{ background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)" }}
-          />
-          <div className="relative">
-            <Microlabel>Aionion Multi Strategy Fund</Microlabel>
-            <h2 className="max-w-3xl text-balance font-display text-3xl font-normal leading-snug text-paper sm:text-4xl">
-              A research-led approach to alternative investing in India.
-            </h2>
+        <div id="about-the-fund" className="mt-20 scroll-mt-28">
+          <Reveal className="relative w-full overflow-hidden rounded-2xl border border-paper/10 bg-ink p-8 text-paper shadow-[0_24px_60px_-24px_rgba(20,34,59,0.45)] sm:p-12">
+            <div
+              className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full opacity-15 blur-3xl"
+              style={{ background: "radial-gradient(circle, var(--gold) 0%, transparent 70%)" }}
+            />
+            <div className="relative">
+              <Microlabel>Aionion Multi Strategy Fund</Microlabel>
+              <h2 className="max-w-3xl text-balance font-display text-3xl font-normal leading-snug text-paper sm:text-4xl">
+                A research-led approach to alternative investing in India.
+              </h2>
 
-            <div className="mt-10 grid gap-6 border-t border-paper/15 pt-8 lg:grid-cols-[0.3fr_0.7fr] lg:gap-12">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
-                About the Fund
-              </h3>
-              <div className="max-w-3xl space-y-4 text-base font-light leading-relaxed text-paper/85">
-                <p>
-                  Our Category II AIF follows a closed-ended, multi-year structure. It is
-                  debt-oriented, with a listed equity component for long-term growth.
-                </p>
-                <p>
-                  The closed-ended design lets the investment team take a long view and deploy
-                  capital in a disciplined manner, without the pressure of frequent redemptions.
-                  Allocation is not fixed or rigid. It may change with market conditions and
-                  investment opportunities, within the terms of the scheme documents.
-                </p>
+              <div className="mt-10 grid gap-6 border-t border-paper/15 pt-8 lg:grid-cols-[0.3fr_0.7fr] lg:gap-12">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
+                  About the Fund
+                </h3>
+                <div className="space-y-4 text-base font-light leading-relaxed text-paper/85 sm:text-justify">
+                  <p>
+                    Our Category II AIF follows a closed-ended, multi-year structure. It is
+                    debt-oriented, with a listed equity component for long-term growth.
+                  </p>
+                  <p>
+                    The closed-ended design lets the investment team take a long view and deploy
+                    capital in a disciplined manner, without the pressure of frequent redemptions.
+                    Allocation is not fixed or rigid. It may change with market conditions and
+                    investment opportunities, within the terms of the scheme documents.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         {/* Our Investment Philosophy */}
         <div className="mt-20">
           <Reveal>
             <Microlabel>Our Investment Philosophy</Microlabel>
-            <p className="max-w-3xl text-balance font-display text-2xl font-normal leading-snug text-ink sm:text-3xl">
+            <p className="max-w-4xl text-balance font-display text-2xl font-normal leading-snug text-ink sm:text-3xl">
               We believe a portfolio should aim to do two jobs: seek income along the way, and build
               value over time.
             </p>
@@ -171,7 +173,7 @@ export default function AboutPage() {
                   <span className="h-px w-8 bg-line transition-all duration-300 group-hover:w-12 group-hover:bg-gold" />
                 </div>
                 <h3 className="mt-6 text-balance font-display text-2xl text-ink">{pillar.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{pillar.body}</p>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted sm:text-justify">{pillar.body}</p>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -185,7 +187,7 @@ export default function AboutPage() {
           <div className="w-full divide-y divide-stone-200/80 rounded-2xl border border-stone-200/90 bg-paper/90 px-8 py-2 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] sm:px-10">
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">Not an offer.</div>
-              <p>
+              <p className="sm:text-justify">
                 The information on this website is for general information only. It is not an offer,
                 invitation, solicitation or recommendation to subscribe to units of any fund or
                 scheme. Units of an AIF are offered only by private placement to eligible investors,
@@ -195,7 +197,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">Investment risks.</div>
-              <div>
+              <div className="sm:text-justify">
                 <p>AIF investments are subject to risks, including loss of capital. Key risks include:</p>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5">
                   {KEY_RISKS.map((risk) => (
@@ -209,7 +211,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">No assurance of returns.</div>
-              <p>
+              <p className="sm:text-justify">
                 No return, income or capital protection is assured or guaranteed. Past performance
                 does not indicate future results.
               </p>
@@ -217,7 +219,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">SEBI registration.</div>
-              <p>
+              <p className="sm:text-justify">
                 Registration with SEBI does not mean that SEBI has approved or endorsed the merits of
                 any investment, and it is no guarantee of performance.
               </p>
@@ -225,7 +227,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">Read the documents.</div>
-              <p>
+              <p className="sm:text-justify">
                 Prospective investors must read the PPM, Contribution Agreement and all scheme
                 documents carefully, and consult their own legal, tax and financial advisers. If this
                 website differs from the PPM, the PPM prevails.
