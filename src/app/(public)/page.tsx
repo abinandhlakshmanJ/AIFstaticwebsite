@@ -19,14 +19,16 @@ export default function HomePage() {
             </HeroItem>
             <HeroItem>
               <h1 className="text-balance font-display text-5xl font-normal leading-[1.05] tracking-tight sm:text-6xl">
-                Patient capital,{" "}
-                <span className="italic text-gold-soft">multiplied</span> across strategies.
+                Think broader.{" "}
+                <span className="italic text-gold-soft">Invest smarter.</span>
               </h1>
             </HeroItem>
             <HeroItem>
               <p className="mt-8 text-lg leading-relaxed text-paper/75 sm:text-justify">
-                {fund.tagline} Onboard digitally, complete KYC securely, sign your
-                Contribution Agreement, and follow your portfolio — all in one place.
+                A multi-strategy alternative investment fund that brings together credit,
+                financing and equity opportunities. Backed by research and guided by
+                disciplined risk management, we seek opportunities across sectors and
+                market cycles.
               </p>
             </HeroItem>
             <HeroItem>
@@ -63,39 +65,6 @@ export default function HomePage() {
             ))}
           </StaggerGrid>
         </div>
-      </Section>
-
-      {/* Process */}
-      <Section tone="paper-2">
-        <Reveal>
-          <Microlabel>How onboarding works</Microlabel>
-          <h2 className="max-w-2xl text-balance font-display text-4xl font-normal leading-tight text-ink">
-            Four considered steps, from interest to invested.
-          </h2>
-        </Reveal>
-        <StaggerGrid className="mt-14 grid w-full gap-px overflow-hidden rounded-2xl border border-stone-200/90 bg-stone-200/80 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { n: "01", t: "Apply & verify", d: "Enter your details and verify your email and phone." },
-            { n: "02", t: "KYC & selfie", d: "Submit PAN, Aadhaar and ITR with a live selfie — securely, here only." },
-            { n: "03", t: "Pay & sign", d: "Pay the onboarding fee and digitally sign your Contribution Agreement." },
-            { n: "04", t: "Track", d: "Follow units, valuation and recommendations on your dashboard." },
-          ].map((s) => (
-            <StaggerItem
-              key={s.n}
-              className="group relative bg-paper p-7 transition-colors duration-300 hover:bg-white/80"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-gold via-gold-soft to-gold transition-transform duration-300 group-hover:scale-x-100"
-              />
-              <div className="font-mono text-sm tabular-nums text-gold transition-colors duration-300 group-hover:text-ink">
-                {s.n}
-              </div>
-              <div className="mt-3 font-display text-xl text-ink">{s.t}</div>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.d}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
       </Section>
     </>
   );
