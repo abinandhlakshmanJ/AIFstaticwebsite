@@ -63,10 +63,10 @@ export function Navbar() {
           : "border-transparent"
       }`}
     >
-      <Container className="flex min-h-20 items-center justify-between gap-3 py-2">
-        <div className="flex shrink-0 flex-col items-start">
-          <Logo height={56} className="h-10 w-auto sm:h-[56px]" />
-          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/80 sm:text-[11px]">
+      <Container className="flex min-h-20 items-center justify-between gap-2 py-2 sm:gap-3">
+        <div className="flex min-w-0 shrink flex-col items-start">
+          <Logo height={56} className="h-9 w-auto sm:h-[56px]" />
+          <span className="mt-0.5 truncate text-[8.5px] font-semibold uppercase tracking-[0.07em] text-ink/80 sm:text-[11px] sm:tracking-[0.12em]">
             Aionion Investment Managers LLP
           </span>
         </div>
@@ -100,12 +100,12 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3.5">
           <AccessibilityManager />
           <Button
             href="/login"
             variant="primary"
-            className="px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm"
+            className="hidden px-6 py-3 text-sm sm:inline-flex"
           >
             Investor Login
           </Button>
@@ -169,6 +169,15 @@ export function Navbar() {
                   </Link>
                 );
               })}
+              <div className="mt-1.5 border-t border-stone-200/80 pt-2.5 sm:hidden">
+                <Button
+                  href="/login"
+                  variant="primary"
+                  className="w-full justify-center py-2.5 text-sm"
+                >
+                  Investor Login
+                </Button>
+              </div>
             </Container>
           </motion.nav>
         )}

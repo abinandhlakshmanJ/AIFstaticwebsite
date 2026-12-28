@@ -80,7 +80,12 @@ export default function RegulatoryDisclosuresPage() {
           {fund.addressLines.join(", ")}.
         </p>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-stone-200/90 bg-paper/90 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Registered AIF and scheme details"
+          className="mt-6 overflow-x-auto rounded-2xl border border-stone-200/90 bg-paper/90 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        >
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-stone-200/90 bg-paper-2/70 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-text)]">
