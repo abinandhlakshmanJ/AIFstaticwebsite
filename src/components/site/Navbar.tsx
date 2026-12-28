@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Container, Button } from "@/components/ui/primitives";
 import { EDITORIAL_EASE } from "@/components/ui/motion";
 import { Logo } from "./Logo";
+import { AccessibilityManager } from "./AccessibilityManager";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -99,7 +100,8 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3.5">
+          <AccessibilityManager />
           <Button
             href="/login"
             variant="primary"

@@ -1,13 +1,40 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { MotionConfig, motion } from "framer-motion";
 
 export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export const EDITORIAL_VIEWPORT = { once: true, amount: 0.2 } as const;
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const sync = () => {
+      setReduceMotion(
+        document.documentElement.classList.contains("reduce-motion") ||
+          localStorage.getItem("aionion_reduce_motion") === "true",
+      );
+    };
+    sync();
+
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    window.addEventListener("storage", sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion={reduceMotion ? "always" : "user"}>
+      {children}
+    </MotionConfig>
+  );
 }
 
 export function HeroStagger({

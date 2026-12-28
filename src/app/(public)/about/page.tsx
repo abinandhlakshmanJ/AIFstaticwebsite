@@ -67,7 +67,7 @@ export default function AboutPage() {
             </HeroItem>
           </HeroStagger>
 
-          <HeroStagger className="space-y-5 border-l-2 border-gold/70 pl-6 text-lg font-light leading-relaxed text-ink-soft sm:text-justify lg:col-span-7 lg:mt-9">
+          <HeroStagger className="space-y-5 border-l-2 border-gold/70 pl-6 text-lg font-light leading-relaxed text-ink-soft lg:col-span-7 lg:mt-9">
             <HeroItem>
               <p>{aboutContent.intro}</p>
             </HeroItem>
@@ -101,7 +101,7 @@ export default function AboutPage() {
                 <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
                   Structure &amp; Registration
                 </h3>
-                <div className="space-y-4 text-base font-light leading-relaxed text-paper/85 sm:text-justify">
+                <div className="space-y-4 text-base font-light leading-relaxed text-paper/85">
                   <p>
                     Aionion Multi Strategy Fund is a Category II Alternative Investment Fund
                     organised as a private contributory trust under the Indian Trusts Act, 1882.
@@ -125,7 +125,7 @@ export default function AboutPage() {
             <h2 className="max-w-3xl text-balance font-display text-3xl font-normal leading-snug text-ink sm:text-4xl">
               Aionion Debt Fund 1 (Scheme-I)
             </h2>
-            <p className="mt-4 w-full text-base font-light leading-relaxed text-ink-soft sm:text-justify">
+            <p className="mt-4 w-full text-base font-light leading-relaxed text-ink-soft">
               Scheme-I is a closed-ended scheme that invests primarily in debt and debt-like
               instruments of Indian companies, with a listed-equity component for long-term growth.
               Units are offered only by private placement to eligible investors under the PPM.
@@ -134,7 +134,7 @@ export default function AboutPage() {
 
           <Reveal className="mt-8 overflow-hidden rounded-2xl border border-stone-200/90 bg-stone-200/80 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]">
             <div className="flex items-center justify-between border-b border-stone-200/90 bg-paper-2 px-6 py-3.5 sm:px-8">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--gold-text)]">
                 Scheme Features
               </span>
               <span className="text-[11px] uppercase tracking-[0.12em] text-muted">
@@ -147,7 +147,7 @@ export default function AboutPage() {
                   key={row.feature}
                   className="flex flex-col bg-paper p-6 transition-colors duration-200 hover:bg-white/90 sm:p-7"
                 >
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
                     {row.feature}
                   </dt>
                   <dd className="mt-2.5 text-[0.95rem] leading-relaxed text-ink tabular-nums">
@@ -163,7 +163,7 @@ export default function AboutPage() {
         <div id="investment-profile" className="mt-20 scroll-mt-28">
           <Reveal>
             <Microlabel>Investment profile</Microlabel>
-            <p className="mt-2 w-full text-base font-light leading-relaxed text-ink-soft sm:text-justify">
+            <p className="mt-2 w-full text-base font-light leading-relaxed text-ink-soft">
               {investmentProfile.intro}
             </p>
           </Reveal>
@@ -175,7 +175,7 @@ export default function AboutPage() {
                 className="flex h-full flex-col rounded-2xl border border-stone-200/90 bg-paper/80 p-7 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]"
               >
                 <h3 className="font-display text-xl text-ink">{item.title}</h3>
-                <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted sm:text-justify">
+                <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">
                   {item.body}
                 </p>
               </StaggerItem>
@@ -207,7 +207,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">SEBI registration</div>
-              <p className="sm:text-justify">
+              <p>
                 Aionion Multi Strategy Fund is registered with the Securities and Exchange Board of
                 India as a Category II Alternative Investment Fund [SEBI Registration No.:{" "}
                 {fund.sebiRegNo}]. SEBI registration is an authorisation for the fund to operate
@@ -217,7 +217,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">Sector and investment risks</div>
-              <div className="sm:text-justify">
+              <div>
                 <p>
                   Investments in alternative investment funds are subject to market, credit,
                   liquidity, concentration, regulatory and tax risks. No return, income or capital
@@ -235,7 +235,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">Private placement and eligibility</div>
-              <p className="sm:text-justify">
+              <p>
                 Units are offered only by private placement to eligible investors, through the PPM
                 and related documents. This website is for general information only. It is not an
                 offer, invitation, solicitation or recommendation to subscribe to units of any fund
@@ -245,7 +245,7 @@ export default function AboutPage() {
 
             <div className="grid gap-2 py-6 text-sm leading-relaxed text-ink-soft sm:grid-cols-[220px_1fr] sm:gap-8">
               <div className="font-semibold text-ink">Read the documents</div>
-              <p className="sm:text-justify">
+              <p>
                 Prospective investors must read the PPM, the Contribution Agreement and all scheme
                 documents, and consult their own legal, tax and financial advisers. If this website
                 differs from the PPM, the PPM prevails.

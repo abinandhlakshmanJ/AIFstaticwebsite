@@ -9,14 +9,14 @@ export function Footer() {
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Logo height={72} invert href={null} />
+            <Logo height={72} invert href={null} alt="" />
             <p className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-paper/95 sm:text-base">
               {fund.managerName}
             </p>
             <p className="mt-5 max-w-md font-display text-lg leading-relaxed text-paper/90">
               {fund.tagline}
             </p>
-            <p className="mt-5 text-xs tracking-wide text-paper/50 tabular-nums">
+            <p className="mt-5 text-xs tracking-wide text-paper/75 tabular-nums">
               {fund.category} · SEBI Reg. No. {fund.sebiRegNo}
             </p>
 
@@ -93,7 +93,7 @@ export function Footer() {
             documents only on this official portal. {fund.shortName} will never ask you to
             share your Aadhaar, PAN, ITR, or selfie over email, WhatsApp, or phone.
           </p> */}
-          <p className="text-xs text-paper/40 tabular-nums">
+          <p className="text-xs text-paper/70 tabular-nums">
             © {new Date().getFullYear()} {fund.name}. Investments in alternative
             investment funds are subject to risks. This website does not constitute an offer
             or solicitation. Read all scheme-related documents carefully.

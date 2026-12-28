@@ -1,0 +1,68 @@
+{
+  "scannedAt": "2026-12-28T15:29:03.737Z",
+  "baseUrl": "http://localhost:3000",
+  "standards": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "totalViolations": 0,
+  "failedKeyboardReflowChecks": 0,
+  "keyboardAndReflowChecks": [
+    {
+      "name": "Skip link focusable & targets main#main-content",
+      "passed": true,
+      "detail": "focused=\"Skip to main content\", main#main-content=true"
+    },
+    {
+      "name": "Accessibility panel opens, has 5 switches, closes on Escape",
+      "passed": true,
+      "detail": "visible=true, switches=5, closedOnEscape=true"
+    },
+    {
+      "name": "Reflow at 640px width (~200% zoom) without horizontal overflow",
+      "passed": true,
+      "detail": "No horizontal overflow on any route"
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "url": "http://localhost:3000/",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/about",
+      "url": "http://localhost:3000/about",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/team",
+      "url": "http://localhost:3000/team",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "url": "http://localhost:3000/contact",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/compliance",
+      "url": "http://localhost:3000/compliance",
+      "violationCount": 0,
+      "violations": []
+    },
+    {
+      "route": "/regulatory-disclosures",
+      "url": "http://localhost:3000/regulatory-disclosures",
+      "violationCount": 0,
+      "violations": []
+    }
+  ]
+}

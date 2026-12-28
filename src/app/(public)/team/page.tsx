@@ -37,29 +37,34 @@ export default function TeamPage() {
         </HeroItem>
       </HeroStagger>
 
-      <StaggerGrid className="mt-16 grid w-full gap-8 sm:grid-cols-2">
+      <StaggerGrid className="mt-16 grid w-full items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {team.map((m) => (
-          <StaggerItem key={m.name}>
-            <article className="group flex h-full gap-6 rounded-2xl border border-stone-200/90 bg-paper/80 p-8 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-300/90 hover:bg-white/80 hover:shadow-[0_14px_36px_-14px_rgba(19,32,59,0.12)]">
-              {m.photo ? (
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-stone-200/90 transition-transform duration-300 group-hover:scale-105">
+          <StaggerItem key={m.name} className="h-full">
+            <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-paper/80 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-300/90 hover:bg-white/90 hover:shadow-[0_14px_36px_-14px_rgba(19,32,59,0.12)]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-paper-2">
+                {m.photo ? (
                   <Image
                     src={m.photo}
                     alt={m.name}
                     fill
-                    sizes="64px"
-                    className="object-cover"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
+                ) : (
+                  <div className="grid h-full w-full place-items-center bg-gradient-to-b from-ink/95 to-ink font-display text-4xl tracking-wide text-gold-soft">
+                    {initials(m.name)}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-1 flex-col border-t border-stone-200/90 p-5 sm:p-6">
+                <h2 className="font-display text-xl leading-snug text-ink">{m.name}</h2>
+                <div className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--gold-text)]">
+                  {m.role}
                 </div>
-              ) : (
-                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-ink font-display text-lg text-gold-soft transition-transform duration-300 group-hover:scale-105">
-                  {initials(m.name)}
-                </div>
-              )}
-              <div>
-                <h2 className="font-display text-2xl text-ink">{m.name}</h2>
-                <div className="mt-1 text-sm font-medium uppercase tracking-wide text-gold">{m.role}</div>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted sm:text-justify">{m.bio}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {m.bio}
+                </p>
               </div>
             </article>
           </StaggerItem>

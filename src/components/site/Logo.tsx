@@ -7,16 +7,18 @@ export function Logo({
   invert = false,
   href = "/",
   className = "",
+  alt = "Aionion Multi Strategy Fund",
 }: {
   height?: number;
   invert?: boolean;
   href?: string | null;
   className?: string;
+  alt?: string;
 }) {
   const img = (
     <Image
       src="/logo.png"
-      alt="Aionion Multi Strategy Fund"
+      alt={alt}
       width={Math.round((height * 1500) / 450)}
       height={height}
       priority

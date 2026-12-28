@@ -42,21 +42,47 @@ export default async function ContactPage({
               className="space-y-5 rounded-2xl border border-stone-200/90 bg-paper/80 p-8 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]"
             >
               {error && (
-                <div className="rounded-xl bg-danger/10 p-3 text-sm text-danger">
+                <div role="alert" className="rounded-xl bg-danger/10 p-3 text-sm text-danger">
                   Please complete all fields with a valid email.
                 </div>
               )}
               <div>
-                <label className="text-sm font-medium text-ink">Name</label>
-                <input name="name" required className={inputClass} />
+                <label htmlFor="contact-name" className="text-sm font-medium text-ink">
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  className={inputClass}
+                />
               </div>
               <div>
-                <label className="text-sm font-medium text-ink">Email</label>
-                <input name="email" type="email" required className={inputClass} />
+                <label htmlFor="contact-email" className="text-sm font-medium text-ink">
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  className={inputClass}
+                />
               </div>
               <div>
-                <label className="text-sm font-medium text-ink">Message</label>
-                <textarea name="message" rows={5} required className={inputClass} />
+                <label htmlFor="contact-message" className="text-sm font-medium text-ink">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  required
+                  className={inputClass}
+                />
               </div>
               <Button type="submit">Send message</Button>
             </form>
@@ -70,7 +96,7 @@ export default async function ContactPage({
             ["Corporate Office", <span key="o" className="tabular-nums">{fund.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</span>],
           ].map(([k, v]) => (
             <StaggerItem key={k as string} className="border-t border-stone-200/90 pt-5">
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{k as string}</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-text)]">{k as string}</div>
               <div className="mt-2 font-display text-lg text-ink">{v as React.ReactNode}</div>
             </StaggerItem>
           ))}

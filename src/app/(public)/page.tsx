@@ -24,7 +24,7 @@ export default function HomePage() {
               </h1>
             </HeroItem>
             <HeroItem>
-              <p className="mt-8 text-lg leading-relaxed text-paper/75 sm:text-justify">
+              <p className="mt-8 text-lg leading-relaxed text-paper/75">
                 A SEBI-registered Category II Alternative Investment Fund that combines
                 credit, financing and listed-equity investments in Indian markets. Each
                 decision starts with research into the business, the borrower and the risk.
@@ -60,12 +60,12 @@ export default function HomePage() {
           <StaggerGrid className="space-y-8">
             {aboutContent.pillars.map((p, i) => (
               <StaggerItem key={p.title} className="group flex gap-6 border-t border-stone-200/90 pt-6">
-                <span className="font-mono text-sm tabular-nums text-gold transition-colors duration-200 group-hover:text-ink">
+                <span className="font-mono text-sm tabular-nums text-[var(--gold-text)] transition-colors duration-200 group-hover:text-ink">
                   0{i + 1}
                 </span>
                 <div>
                   <h3 className="font-display text-xl text-ink">{p.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted sm:text-justify">{p.body}</p>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.body}</p>
                 </div>
               </StaggerItem>
             ))}

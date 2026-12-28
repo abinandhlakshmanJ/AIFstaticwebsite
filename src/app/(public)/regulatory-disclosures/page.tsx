@@ -23,7 +23,7 @@ export default function RegulatoryDisclosuresPage() {
           </h1>
         </HeroItem>
         <HeroItem>
-          <p className="mt-6 text-lg font-light leading-relaxed text-ink-soft sm:text-justify">
+          <p className="mt-6 text-lg font-light leading-relaxed text-ink-soft">
             Regulatory policies, SEBI circulars, scheme registration details, and grievance
             redressal information for {fund.name} ({fund.managerName}).
           </p>
@@ -40,7 +40,7 @@ export default function RegulatoryDisclosuresPage() {
                 className="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
               >
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
                     {doc.category}
                   </div>
                   <div className="mt-1 text-sm font-medium text-ink">{doc.title}</div>
@@ -83,7 +83,7 @@ export default function RegulatoryDisclosuresPage() {
         <div className="mt-6 overflow-x-auto rounded-2xl border border-stone-200/90 bg-paper/90 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-stone-200/90 bg-paper-2/70 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+              <tr className="border-b border-stone-200/90 bg-paper-2/70 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-text)]">
                 <th className="px-5 py-4">Investment Manager</th>
                 <th className="px-5 py-4">SEBI Registered AIF</th>
                 <th className="px-5 py-4">Category</th>
@@ -121,12 +121,12 @@ export default function RegulatoryDisclosuresPage() {
       {/* Grievance Redressal & SCORES */}
       <Reveal className="mt-16 grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl border border-stone-200/90 bg-paper/80 p-7 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] sm:p-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-text)]">
             Contacts for Investor Grievance
           </div>
           <dl className="mt-5 space-y-4 text-sm text-ink-soft">
             <div className="border-t border-stone-200/80 pt-3">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
                 Investor Relations &amp; Support
               </dt>
               <dd className="mt-1">
@@ -140,7 +140,7 @@ export default function RegulatoryDisclosuresPage() {
               </dd>
             </div>
             <div className="border-t border-stone-200/80 pt-3">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
                 Compliance Officer &amp; Grievance Redressal Officer
               </dt>
               <dd className="mt-1 space-y-1">
@@ -169,7 +169,7 @@ export default function RegulatoryDisclosuresPage() {
         </div>
 
         <div className="rounded-2xl border border-stone-200/90 bg-paper/80 p-7 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] sm:p-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--gold-text)]">
             Filing Complaints on SCORES
           </div>
           <p className="mt-4 text-sm leading-relaxed text-ink-soft">
@@ -197,7 +197,7 @@ export default function RegulatoryDisclosuresPage() {
         <div className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-soft">
           Online Dispute Resolution Mechanism
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-paper/85 sm:text-justify">
+        <p className="mt-4 text-sm leading-relaxed text-paper/85">
           The ODR Portal can be accessed if you are unsatisfied with the response. Your attention
           is drawn to the SEBI master circular no.{" "}
           <span className="font-mono text-xs text-paper">

@@ -6,8 +6,9 @@
   --paper-2: #f3efe6;
   --ink: #14223b;
   --ink-soft: #3c4a63;
-  --muted: #6b7384;
+  --muted: #525b6d;
   --gold: #c2974c;
+  --gold-text: #725010;
   --gold-soft: #d8bd85;
   --line: #e6e0d4;
   --line-strong: #d8d0c0;
@@ -78,7 +79,13 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
+}
+
+/* High-contrast gold label on dark navy surfaces */
+.bg-ink .microlabel,
+.text-gold-soft {
+  color: var(--gold-soft) !important;
 }
 
 /* Thin gold hairline accent */
@@ -112,4 +119,45 @@ body {
 ::selection {
   background: var(--gold-soft);
   color: var(--ink);
+}
+
+/* Accessibility modes (controlled by AccessibilityManager) */
+html.high-contrast {
+  --paper: #ffffff;
+  --paper-2: #f0f0f0;
+  --ink: #000000;
+  --ink-soft: #111111;
+  --muted: #222222;
+  --gold: #f5c542;
+  --gold-soft: #ffe082;
+  --line: #333333;
+  --line-strong: #000000;
+  filter: contrast(1.15);
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation: none !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.readable-mode body {
+  font-family: Arial, Helvetica, sans-serif !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.85 !important;
+}
+
+html.readable-mode .font-display {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+html.alt-text-mode img[alt]:not([alt=""]) {
+  outline: 3px solid var(--gold) !important;
+  outline-offset: 3px !important;
 }
