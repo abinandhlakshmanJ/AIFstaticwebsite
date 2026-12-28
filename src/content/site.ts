@@ -186,6 +186,58 @@ export type ComplianceDetail = {
   email?: string;
 };
 
+export type RegulatoryDocument = {
+  category: string;
+  title: string;
+  file?: string;
+  updatedAt?: string;
+};
+
+export const regulatoryDocuments: RegulatoryDocument[] = [
+  {
+    category: "Stewardship Disclosures",
+    title: "Aionion Stewardship Policy",
+    // Place PDF in public/disclosures/ and set: file: "/disclosures/aionion-stewardship-policy.pdf"
+  },
+  {
+    category: "SEBI Online Resolution of Disputes",
+    title: "Master Circular – Online Resolution of Disputes in the Indian Securities Market",
+    // file: "/disclosures/master-circular-odr.pdf"
+  },
+  {
+    category: "SEBI Online Resolution of Disputes",
+    title: "Master Circular – Redressal of Investor Grievances through SEBI (Nov 7, 2022)",
+    // file: "/disclosures/master-circular-investor-grievances.pdf"
+  },
+  {
+    category: "Investor Education Note",
+    title: "Investor Education Note",
+    // file: "/disclosures/investor-education-note.pdf"
+  },
+  {
+    category: "SOP for Centralized Mechanism for Reporting the Demise",
+    title: "SOP for Centralized Mechanism for Reporting the Demise",
+    // file: "/disclosures/sop-reporting-demise.pdf"
+  },
+];
+
+export const managedSchemes = [
+  {
+    investmentManager: "Aionion Investment Managers LLP",
+    aifName: "Aionion Multi Strategy Fund",
+    category: "Category II",
+    sebiRegNo: "IN/AIF2/26-27/2336",
+    schemeName: "Aionion Debt Fund 1 (Scheme-I)",
+    structure: "Close Ended",
+    keyTeam: [
+      "Mr. Anand Srinivasan",
+      "CA Anish Gupta",
+      "Mr. Balaji P.S.",
+      "CA Swetha Sekar",
+    ],
+  },
+];
+
 export const complianceOfficer = {
   role: "Compliance Officer",
   name: "Mr. Anish Gupta",

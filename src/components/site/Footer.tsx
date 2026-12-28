@@ -77,6 +77,11 @@ export function Footer() {
                     Compliance Disclosures
                   </Link>
                 </li>
+                <li>
+                  <Link href="/regulatory-disclosures" className="hover:text-paper">
+                    Regulatory Disclosures
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
