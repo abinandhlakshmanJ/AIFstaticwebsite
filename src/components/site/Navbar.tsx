@@ -62,9 +62,12 @@ export function Navbar() {
           : "border-transparent"
       }`}
     >
-      <Container className="flex h-20 items-center justify-between gap-3">
-        <div className="shrink-0">
-          <Logo height={68} className="h-11 w-auto sm:h-[68px]" />
+      <Container className="flex min-h-20 items-center justify-between gap-3 py-2">
+        <div className="flex shrink-0 flex-col items-start">
+          <Logo height={56} className="h-10 w-auto sm:h-[56px]" />
+          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/80 sm:text-[11px]">
+            Aionion Investment Managers LLP
+          </span>
         </div>
 
         <nav

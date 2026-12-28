@@ -53,16 +53,19 @@ function EntityCard({ entity }: { entity: ComplianceDetail }) {
       </h2>
 
       <dl className="mt-5 space-y-3">
-        {entity.registeredAddress && (
-          <DetailField label="Registered Address" value={entity.registeredAddress} />
-        )}
         {entity.communicationAddress && (
           <DetailField
-            label="Communication Address"
+            label={
+              entity.role === "Investment Manager & Sponsors"
+                ? "Principal Place of Address"
+                : "Communication Address"
+            }
             value={entity.communicationAddress}
           />
         )}
-        {entity.address && <DetailField label="Address" value={entity.address} />}
+        {entity.address && (
+          <DetailField label="Communication Address" value={entity.address} />
+        )}
         {entity.tel && (
           <DetailField
             label="Tel"

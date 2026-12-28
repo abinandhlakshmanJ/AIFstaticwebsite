@@ -12,11 +12,11 @@ export const fund = {
   category: "SEBI Category II Alternative Investment Fund",
   email: "support@aionionaif.com",
   supportEmail: "support@aionionaif.com",
-  phone: "+91 91503 13942",
+  phone: "+91 98840 11310",
   addressLines: [
-    "4th Floor, Old Door 39/7 & 39/8",
-    "New Door 20/7 & 20/8, Oliver Road",
-    "Mylapore, Chennai, Tamil Nadu 600004",
+    "4th Floor, Old Door 39/7 & 39/8, New Door 20/7 & 20/8",
+    "Oliver Road, Mylapore, Chennai 600004",
+    "Tamil Nadu, India",
   ],
   minCommitmentLabel: "₹1 crore",
   onboardingFeeLabel: "₹2 lakh",
@@ -24,27 +24,108 @@ export const fund = {
 
 export const aboutContent = {
   intro:
-    "Aionion Multi Strategy Fund pursues risk-adjusted returns across a curated set of strategies — combining growth equity, structured credit, and select pre-IPO opportunities under a single, professionally managed vehicle.",
+    "Aionion Investment Managers LLP is a limited liability partnership registered with SEBI as the Investment Manager of Aionion Multi Strategy Fund, a Category II Alternative Investment Fund. The firm was formed to bring institutional research discipline to alternative investing.",
+  philosophyHeading: "Three principles shape every allocation:",
   pillars: [
     {
-      title: "Multi-strategy by design",
-      body: "Capital is allocated dynamically across strategies and instruments to balance growth and downside protection through market cycles.",
+      title: "Income with discipline",
+      body: "A significant emphasis on income-oriented opportunities, assessed for credit quality before any capital is committed.",
     },
     {
-      title: "Institutional governance",
-      body: "Independent valuation, maker-checker controls, and quarterly NAV updates for unlisted holdings keep the book transparent and audit-ready.",
+      title: "Growth with patience",
+      body: "A complementary allocation to Indian equities, chosen for their long-term potential and given time to compound.",
     },
     {
-      title: "Aligned and accountable",
-      body: "A disciplined investment committee, clear mandates, and a defined investor-resolution process keep interests aligned end to end.",
+      title: "Research before capital",
+      body: "Every decision starts with understanding the business, the borrower and the risk.",
     },
   ],
 };
+
+export const schemeDetails = [
+  { feature: "Structure", detail: "Closed-ended Category II AIF scheme." },
+  { feature: "Investment universe", detail: "Indian securities only, no overseas exposure." },
+  { feature: "Tenure", detail: "5 years from first closing, extendable as per the PPM." },
+  { feature: "Base corpus", detail: "₹250 Crore." },
+  {
+    feature: "Green shoe option",
+    detail: "₹250 Crore, exercisable at the Investment Manager's discretion.",
+  },
+  { feature: "Target corpus", detail: "₹1,000 Crore." },
+  { feature: "Return profile", detail: "Targeted, not assured." },
+  {
+    feature: "Income",
+    detail: "Periodic distributions as per the PPM terms & Capital Appreciation.",
+  },
+];
+
+export const investmentProfile = {
+  intro:
+    "Our investment philosophy centres on identifying fundamentally strong businesses across both equity and debt markets. Every investment decision is guided by a careful assessment of risk and reward before committing capital. Our asset allocation is indicative rather than fixed, allowing us to adapt to evolving market conditions and emerging opportunities. We follow a sector-agnostic approach, investing where our research supports the underlying business fundamentals rather than being guided by sector preferences.",
+  bullets: [
+    {
+      title: "Credit-driven approach",
+      body: "Strong cash-flow visibility, adequate collateral, robust covenants and conservative leverage at the issuer level.",
+    },
+    {
+      title: "Risk management",
+      body: "Diversification across sectors, issuers and maturities, a preference for secured instruments, and active monitoring of portfolio companies.",
+    },
+    {
+      title: "Exits planned with the tenure",
+      body: "Scheduled repayment, refinancing, capital-market exit.",
+    },
+  ],
+};
+
+export const pitchContent = {
+  intro:
+    "Companies seeking funding can send their investment proposal directly to our Investment Manager.",
+  contactName: "Mr. Anish Gupta, Investment Manager",
+  email: "anish@aionioncapital.com",
+  checklist: [
+    "Company profile",
+    "Business model",
+    "Audited financials for the last three years",
+    "Proposed instrument and amount",
+    "Use of funds",
+    "Proposed security or collateral",
+  ],
+  disclaimer:
+    "Submitting a proposal does not create any obligation on Aionion Investment Managers LLP or Aionion Multi Strategy Fund. Proposals are assessed under our credit and research process.",
+};
+
+export const keyRisks = [
+  { label: "Credit risk", detail: "a borrower or issuer may delay or fail to pay." },
+  {
+    label: "Liquidity risk",
+    detail:
+      "the scheme is closed-ended, and units and unlisted investments may be difficult to sell or exit.",
+  },
+  {
+    label: "Equity risk",
+    detail:
+      "listed shares, particularly of smaller companies, can be volatile and thinly traded.",
+  },
+  {
+    label: "Concentration, regulatory and tax risk",
+    detail:
+      "concentrated positions, and changes in law or taxation, may affect outcomes.",
+  },
+];
+
+export const disclosureSummary = [
+  { role: "Investment Manager & Sponsors", entity: "Aionion Investment Managers LLP" },
+  { role: "Trustee", entity: "Orbis Trusteeship Services Private Limited" },
+  { role: "Custodian", entity: "Nuvama Custodial Services Limited." },
+  { role: "R&T Agent", entity: "KFin Technologies Limited, Hyderabad." },
+];
 
 export type TeamMember = {
   name: string;
   role: string;
   bio: string;
+  photo?: string;
 };
 
 export const team: TeamMember[] = [
@@ -109,75 +190,41 @@ export const complianceOfficer = {
   role: "Compliance Officer",
   name: "Mr. Anish Gupta",
   communicationAddress:
-    "4A, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai, Tamil Nadu- 600004",
+    "4th Floor, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai 600004, Tamil Nadu, India",
   mobile: "+91 98840 11310",
   email: "anish@aionioncapital.com",
 };
 
 export const complianceEntities: ComplianceDetail[] = [
   {
-    role: "Sponsor",
+    role: "Investment Manager & Sponsors",
     name: "Aionion Investment Managers LLP",
-    registeredAddress:
-      "No. 4 A, Sreshta Apartment, Hanumantha Road, Royapettah, E2 Royapettah Police Station, Chennai- 600014, Tamil Nadu, India",
     communicationAddress:
-      "4A, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai, Tamil Nadu- 600004",
-    tel: "+91 98840 11310",
-    email: "anish@aionioncapital.com",
-  },
-  {
-    role: "Investment Manager",
-    name: "Aionion Investment Managers LLP",
-    registeredAddress:
-      "No. 4 A, Sreshta Apartment, Hanumantha Road, Royapettah, E2 Royapettah Police Station, Chennai- 600014, Tamil Nadu, India",
-    communicationAddress:
-      "4A, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai, Tamil Nadu- 600004",
+      "4th Floor, Old Door 39/7 & 39/8, New Door 20/7 & 20/8, Oliver Road, Mylapore, Chennai 600004, Tamil Nadu, India",
     tel: "+91 98840 11310",
     email: "anish@aionioncapital.com",
   },
   {
     role: "Trustee",
     name: "Orbis Trusteeship Services Private Limited",
-    registeredAddress:
+    communicationAddress:
       "4A, Ocus Technopolis, Sector 54, Golf Club Road, Gurgaon - 122002, Haryana, India",
-    communicationAddress: "Same as registered address",
     tel: "+91 124 454 6565",
     email: "trusteeship@orbisfinancial.in",
   },
   {
-    role: "Legal Advisor",
-    name: "Megha Kyal & Associates",
-    address:
-      "127, Hilton Center, Near Belapur Station, Navi Mumbai, Thane – 400614, Maharashtra, India",
-  },
-  {
-    role: "Tax Advisor",
-    name: "Banshi Jain & Associates",
-    address:
-      "5th Floor, Le Magasin, Above Roopkala Showroom Near Poddar School Junction, Swami Vivekananda Rd, Santacruz West, Mumbai – 400054, Maharashtra, India",
-    email: "eshank.shah@bjaa.in",
-  },
-  {
-    role: "Merchant Banker",
-    name: "Rarever Financial Advisors Private Limited",
-    address:
-      "807, Iconic Shyamal, Above Croma, Shyamal Cross Roads, Satellite, Ahmedabad – 380015, Gujarat, India",
-  },
-  {
     role: "Custodian",
     name: "Nuvama Custodial Services Limited",
-    registeredAddress:
+    communicationAddress:
       "Tower 3, Wing B, Kohinoor City Mall, Kohinoor City, Kirol Road, Kurla (West), Mumbai – 400070, Maharashtra, India",
-    communicationAddress: "Same as registered address",
     tel: "1800 - 102 - 3335",
     email: "helpdesk@nuvama.com",
   },
   {
     role: "R&T Agent",
     name: "KFin Technologies Limited",
-    registeredAddress:
+    communicationAddress:
       "Selenium, Tower B, Plot No. 31 and 32, Financial District, Nanakramguda, Serilingampally, Hyderabad, Telangana – 500032, India",
-    communicationAddress: "Same as registered address",
     tel: "+91 40 67162222",
     email: "compliance.corp@kfintech.com",
   },

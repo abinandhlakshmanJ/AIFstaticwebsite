@@ -20,7 +20,8 @@ export function Footer() {
               {fund.category} · SEBI Reg. No. {fund.sebiRegNo}
             </p>
 
-            <div className="mt-6 space-y-2.5 text-sm text-paper/80">
+            <div className="mt-6 space-y-2 text-sm text-paper/80">
+              <div className="microlabel text-gold-soft">Principal Place of Address</div>
               <div className="flex items-start gap-2.5">
                 <svg
                   viewBox="0 0 24 24"

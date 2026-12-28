@@ -25,16 +25,22 @@ export default function HomePage() {
             </HeroItem>
             <HeroItem>
               <p className="mt-8 text-lg leading-relaxed text-paper/75 sm:text-justify">
-                A multi-strategy alternative investment fund that brings together credit,
-                financing and equity opportunities. Backed by research and guided by
-                disciplined risk management, we seek opportunities across sectors and
-                market cycles.
+                A SEBI-registered Category II Alternative Investment Fund that combines
+                credit, financing and listed-equity investments in Indian markets. Each
+                decision starts with research into the business, the borrower and the risk.
               </p>
             </HeroItem>
             <HeroItem>
               <div className="mt-10 flex flex-wrap gap-4">
                 <Button href="/about#about-the-fund" variant="gold">
                   Discover the fund
+                </Button>
+                <Button
+                  href="/contact#pitch-to-us"
+                  variant="ghost"
+                  className="border border-paper/35 bg-paper/5 px-6 py-3 text-paper backdrop-blur-sm transition-all duration-200 hover:border-gold-soft hover:bg-gold-soft/15 hover:text-gold-soft"
+                >
+                  Pitch to us
                 </Button>
               </div>
             </HeroItem>
@@ -46,9 +52,9 @@ export default function HomePage() {
       <Section>
         <div className="grid w-full gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <Microlabel>Our philosophy</Microlabel>
+            <Microlabel>Our Investment Philosophy</Microlabel>
             <h2 className="text-balance font-display text-4xl font-normal leading-tight text-ink">
-              Institutional discipline, made personal.
+              {aboutContent.philosophyHeading}
             </h2>
           </Reveal>
           <StaggerGrid className="space-y-8">
