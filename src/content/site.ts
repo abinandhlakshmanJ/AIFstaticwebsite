@@ -202,12 +202,12 @@ export const regulatoryDocuments: RegulatoryDocument[] = [
   {
     category: "SEBI Online Resolution of Disputes",
     title: "Master Circular – Online Resolution of Disputes in the Indian Securities Market",
-    // file: "/disclosures/master-circular-odr.pdf"
+    file: "/disclosures/master-circular-odr.pdf",
   },
   {
     category: "SEBI Online Resolution of Disputes",
     title: "Master Circular – Redressal of Investor Grievances through SEBI (Nov 7, 2022)",
-    // file: "/disclosures/master-circular-investor-grievances.pdf"
+    file: "/disclosures/master-circular-investor-grievances.pdf",
   },
   {
     category: "Investor Education Note",
@@ -217,7 +217,7 @@ export const regulatoryDocuments: RegulatoryDocument[] = [
   {
     category: "SOP for Centralized Mechanism for Reporting the Demise",
     title: "SOP for Centralized Mechanism for Reporting the Demise",
-    // file: "/disclosures/sop-reporting-demise.pdf"
+    file: "/disclosures/sop-reporting-demise.pdf",
   },
 ];
 

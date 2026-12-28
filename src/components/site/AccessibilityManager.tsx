@@ -91,6 +91,13 @@ export function AccessibilityManager() {
       synth.cancel();
       synth.resume();
       const utterance = new SpeechSynthesisUtterance(cleaned);
+      const voices = synth.getVoices();
+      const femaleVoice = voices.find((v) =>
+        /female|zira|heera|neerja|aria|jenny|samantha|victoria|karen|tessa|moira|veena|lekha|priya|google uk english female/i.test(
+          v.name,
+        ),
+      );
+      if (femaleVoice) utterance.voice = femaleVoice;
       utterance.rate = 1;
       utterance.pitch = 1;
       utterance.volume = 1;
@@ -235,7 +242,7 @@ export function AccessibilityManager() {
         <div
           role="dialog"
           aria-label="Accessibility Panel"
-          className="absolute right-0 mt-2.5 w-64 overflow-hidden rounded-2xl border border-stone-200 bg-paper shadow-[0_18px_40px_-14px_rgba(20,34,59,0.22)] z-[100]"
+          className="fixed inset-x-4 top-[5.25rem] z-[100] overflow-hidden rounded-2xl border border-stone-200 bg-paper shadow-[0_18px_40px_-14px_rgba(20,34,59,0.22)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2.5 sm:w-64"
         >
           <div className="flex items-center justify-between border-b border-stone-200/90 bg-paper-2 px-4 py-3">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
