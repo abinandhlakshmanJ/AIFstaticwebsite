@@ -80,46 +80,65 @@ export default function RegulatoryDisclosuresPage() {
           {fund.addressLines.join(", ")}.
         </p>
 
-        <div
-          tabIndex={0}
-          role="region"
-          aria-label="Registered AIF and scheme details"
-          className="mt-6 overflow-x-auto rounded-2xl border border-stone-200/90 bg-paper/90 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-        >
-          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-stone-200/90 bg-paper-2/70 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-text)]">
-                <th className="px-5 py-4">Investment Manager</th>
-                <th className="px-5 py-4">SEBI Registered AIF</th>
-                <th className="px-5 py-4">Category</th>
-                <th className="px-5 py-4">SEBI Reg. No.</th>
-                <th className="px-5 py-4">Name of Scheme</th>
-                <th className="px-5 py-4">Open/Close</th>
-                <th className="px-5 py-4">Key Investment Team</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-200/80">
-              {managedSchemes.map((s) => (
-                <tr key={s.sebiRegNo} className="align-top transition-colors hover:bg-white/70">
-                  <td className="px-5 py-4 font-medium text-ink">{s.investmentManager}</td>
-                  <td className="px-5 py-4 text-ink-soft">{s.aifName}</td>
-                  <td className="px-5 py-4 text-ink-soft">{s.category}</td>
-                  <td className="px-5 py-4 font-mono text-xs text-ink tabular-nums">
-                    {s.sebiRegNo}
-                  </td>
-                  <td className="px-5 py-4 text-ink-soft">{s.schemeName}</td>
-                  <td className="px-5 py-4 text-ink-soft">{s.structure}</td>
-                  <td className="px-5 py-4 text-ink-soft">
+        <div className="mt-6 space-y-6">
+          {managedSchemes.map((s) => (
+            <div
+              key={s.sebiRegNo}
+              className="overflow-hidden rounded-2xl border border-stone-200/90 bg-stone-200/80 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]"
+            >
+              <div className="flex flex-col gap-1 border-b border-stone-200/90 bg-paper-2 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="font-display text-xl text-ink">{s.schemeName}</h3>
+                <span className="font-mono text-xs font-semibold text-[var(--gold-text)] tabular-nums">
+                  {s.sebiRegNo}
+                </span>
+              </div>
+
+              <dl className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+                <div className="bg-paper p-5 sm:p-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
+                    Investment Manager
+                  </dt>
+                  <dd className="mt-1.5 text-sm font-medium text-ink">{s.investmentManager}</dd>
+                </div>
+                <div className="bg-paper p-5 sm:p-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
+                    SEBI Registered AIF
+                  </dt>
+                  <dd className="mt-1.5 text-sm font-medium text-ink">{s.aifName}</dd>
+                </div>
+                <div className="bg-paper p-5 sm:p-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
+                    Category
+                  </dt>
+                  <dd className="mt-1.5 text-sm text-ink-soft">{s.category}</dd>
+                </div>
+                <div className="bg-paper p-5 sm:p-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
+                    SEBI Reg. No.
+                  </dt>
+                  <dd className="mt-1.5 font-mono text-sm text-ink tabular-nums">{s.sebiRegNo}</dd>
+                </div>
+                <div className="bg-paper p-5 sm:p-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
+                    Open / Close
+                  </dt>
+                  <dd className="mt-1.5 text-sm text-ink-soft">{s.structure}</dd>
+                </div>
+                <div className="bg-paper p-5 sm:p-6">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
+                    Key Investment Team
+                  </dt>
+                  <dd className="mt-1.5 text-sm text-ink-soft">
                     <ul className="space-y-1">
                       {s.keyTeam.map((member) => (
                         <li key={member}>{member}</li>
                       ))}
                     </ul>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          ))}
         </div>
       </Reveal>
 
