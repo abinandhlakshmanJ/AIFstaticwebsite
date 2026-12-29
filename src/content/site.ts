@@ -126,6 +126,7 @@ export type TeamMember = {
   role: string;
   bio: string;
   photo?: string;
+  photoClassName?: string;
 };
 
 export const team: TeamMember[] = [
@@ -133,11 +134,14 @@ export const team: TeamMember[] = [
     name: "Mr. Anand Srinivasan",
     role: "Investment Managers & Sponsors",
     bio: "Co-Founder of Aionion Group, Renowned capital market analyst and financial expert with 30+ years of experience in equity research, macroeconomic analysis and investment strategy.",
+    photo: "/team/anand-srinivasan.jpg",
+    photoClassName: "scale-[1.18] origin-[50%_12%] object-top",
   },
   {
     name: "CA Anish Gupta",
     role: "Investment Managers & Sponsors",
     bio: "Founder of Aionion Group with 15+ years of experience in finance and business leadership, bringing strong expertise in strategic management, financial modelling, and Indian and global investments.",
+    photo: "/team/anish-gupta.jpeg",
   },
   {
     name: "Mr. Balaji P.S.",
@@ -148,6 +152,7 @@ export const team: TeamMember[] = [
     name: "CA Swetha Sekar",
     role: "Credit & Equity Research Expert",
     bio: "With over 21 years of experience across finance and credit analysis she brings strong expertise in financial modelling, business valuation, risk assessment and investment analysis.",
+    photo: "/team/swetha-sekar.jpg",
   },
 ];
 

@@ -47,8 +47,9 @@ export default function TeamPage() {
                     src={m.photo}
                     alt={m.name}
                     fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    quality={90}
+                    sizes="(min-width: 1024px) 50vw, (min-width: 640px) 75vw, 100vw"
+                    className={`object-cover object-top transition-transform duration-500 ${m.photoClassName ?? "group-hover:scale-[1.03]"}`}
                   />
                 ) : (
                   <div className="grid h-full w-full place-items-center bg-gradient-to-b from-ink/95 to-ink font-display text-4xl tracking-wide text-gold-soft">
