@@ -122,7 +122,7 @@ export default function CompliancePage() {
           <dl className="grid gap-5 sm:grid-cols-2">
             <div className="border-t border-paper/15 pt-3 sm:col-span-2">
               <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-soft">
-                Communication Address
+                Principal Place of Address
               </dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-paper/85">
                 {complianceOfficer.communicationAddress}

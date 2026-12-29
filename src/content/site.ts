@@ -46,6 +46,10 @@ export const schemeDetails = [
   { feature: "Structure", detail: "Closed-ended Category II AIF scheme." },
   { feature: "Investment universe", detail: "Indian securities only, no overseas exposure." },
   { feature: "Tenure", detail: "5 years from first closing, extendable as per the PPM." },
+  {
+    feature: "Income",
+    detail: "Periodic distributions as per the PPM terms & Capital Appreciation.",
+  },
   { feature: "Base corpus", detail: "₹250 Crore." },
   {
     feature: "Green shoe option",
@@ -53,10 +57,6 @@ export const schemeDetails = [
   },
   { feature: "Target corpus", detail: "₹1,000 Crore." },
   { feature: "Return profile", detail: "Targeted, not assured." },
-  {
-    feature: "Income",
-    detail: "Periodic distributions as per the PPM terms & Capital Appreciation.",
-  },
 ];
 
 export const investmentProfile = {
