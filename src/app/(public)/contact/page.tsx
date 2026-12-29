@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
-import { Section, Microlabel, Button } from "@/components/ui/primitives";
+import { Section, Microlabel } from "@/components/ui/primitives";
 import { HeroStagger, HeroItem, Reveal, StaggerGrid, StaggerItem } from "@/components/ui/motion";
 import { fund, pitchContent } from "@/content/site";
-import { submitContact } from "./actions";
+import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = { title: "Contact" };
 
-const inputClass =
-  "mt-2 w-full rounded-xl border border-stone-200/90 bg-paper px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-gold focus:bg-white/90";
-
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ sent?: string; error?: string }>;
-}) {
-  const { sent, error } = await searchParams;
-
+export default function ContactPage() {
   return (
     <Section>
       <HeroStagger>
@@ -31,62 +22,7 @@ export default async function ContactPage({
 
       <div className="mt-14 grid w-full gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
-          {sent ? (
-            <div className="rounded-2xl border border-success/30 bg-success/5 p-8 text-sm leading-relaxed text-success shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]">
-              Thank you — your message has been received. Our investor relations team will
-              respond shortly.
-            </div>
-          ) : (
-            <form
-              action={submitContact}
-              className="space-y-5 rounded-2xl border border-stone-200/90 bg-paper/80 p-8 shadow-[0_2px_20px_-4px_rgba(19,32,59,0.04)]"
-            >
-              {error && (
-                <div role="alert" className="rounded-xl bg-danger/10 p-3 text-sm text-danger">
-                  Please complete all fields with a valid email.
-                </div>
-              )}
-              <div>
-                <label htmlFor="contact-name" className="text-sm font-medium text-ink">
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="text-sm font-medium text-ink">
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-message" className="text-sm font-medium text-ink">
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  required
-                  className={inputClass}
-                />
-              </div>
-              <Button type="submit">Send message</Button>
-            </form>
-          )}
+          <ContactForm />
         </Reveal>
 
         <StaggerGrid className="space-y-8">
