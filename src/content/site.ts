@@ -224,6 +224,12 @@ export const regulatoryDocuments: RegulatoryDocument[] = [
     title: "SOP for Centralized Mechanism for Reporting the Demise",
     file: "/disclosures/sop-reporting-demise.pdf",
   },
+  {
+    category: "Anti-Money Laundering (PMLA) Policy",
+    title: "Aionion PMLA Policy — Aionion Investment Managers LLP",
+    file: "/disclosures/aionion-pmla-policy.pdf",
+    updatedAt: "Dec 2026",
+  },
 ];
 
 export const managedSchemes = [
